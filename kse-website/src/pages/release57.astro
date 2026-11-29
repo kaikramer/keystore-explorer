@@ -50,7 +50,9 @@ import Layout from '../layouts/Default.astro';
     <div class="col-md-6">
         <ul>
             <li>The JDK bundled with the distribution packages has been updated to a version that fixes the "java4Shell" vulnerability.</li>
-            <li>In single instance mode, the list of files passed to an already running KSE instance is now transferred as JSON instead of serialized Java objects, which prevents object deserialization attacks.</li>
+            <li>In single instance mode, the list of files passed to an already running KSE instance is now transferred
+            as JSON instead of serialized Java objects, which prevents object deserialization attacks
+            (see <a href=" https://github.com/kaikramer/keystore-explorer/security/advisories/GHSA-5jpp-r33j-fwfj">Insecure deserialization in InstanceManager IPC</a>).</li>
         </ul>
     </div>
     <div class="col-md-6">
