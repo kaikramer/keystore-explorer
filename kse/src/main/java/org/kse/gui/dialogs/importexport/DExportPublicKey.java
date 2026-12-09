@@ -285,6 +285,7 @@ public class DExportPublicKey extends JEscDialog {
         }
 
         chooser.setDialogTitle(res.getString("DExportPublicKey.ChooseExportFile.Title"));
+        chooser.setDialogType(SystemFileChooser.SAVE_DIALOG);
         chooser.setMultiSelectionEnabled(false);
 
         int rtnValue = chooser.showDialog(this, res.getString("DExportPublicKey.ChooseExportFile.button"));

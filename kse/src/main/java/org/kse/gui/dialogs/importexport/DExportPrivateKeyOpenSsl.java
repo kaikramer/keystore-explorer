@@ -359,6 +359,7 @@ public class DExportPrivateKeyOpenSsl extends JEscDialog {
         }
 
         chooser.setDialogTitle(res.getString("DExportPrivateKeyOpenSsl.ChooseExportFile.Title"));
+        chooser.setDialogType(SystemFileChooser.SAVE_DIALOG);
         chooser.setMultiSelectionEnabled(false);
 
         int rtnValue = chooser.showDialog(this, res.getString("DExportPrivateKeyOpenSsl.ChooseExportFile.button"));

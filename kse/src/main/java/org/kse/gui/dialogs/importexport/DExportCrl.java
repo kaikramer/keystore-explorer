@@ -218,6 +218,7 @@ public class DExportCrl extends JEscDialog {
         }
 
         chooser.setDialogTitle(res.getString("DExportCrl.ChooseExportFile.Title"));
+        chooser.setDialogType(SystemFileChooser.SAVE_DIALOG);
         chooser.setMultiSelectionEnabled(false);
 
         int rtnValue = chooser.showDialog(this, res.getString("DExportCrl.ChooseExportFile.button"));

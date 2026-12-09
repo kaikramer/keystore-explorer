@@ -393,7 +393,7 @@ public class DSignMidlet extends JEscDialog {
         }
 
         chooser.setDialogTitle(res.getString("DSignMidlet.ChooseOutputJad.Title"));
-
+        chooser.setDialogType(SystemFileChooser.SAVE_DIALOG);
         chooser.setMultiSelectionEnabled(false);
 
         int rtnValue = chooser.showDialog(this, res.getString("DSignMidlet.OutputJadChooser.button"));

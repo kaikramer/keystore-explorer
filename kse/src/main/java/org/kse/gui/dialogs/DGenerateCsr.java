@@ -279,7 +279,7 @@ public class DGenerateCsr extends JEscDialog {
     }
 
     private void browsePressed() {
-        SystemFileChooser chooser = null;
+        SystemFileChooser chooser;
 
         if (jrbPkcs10.isSelected()) {
             chooser = FileChooserFactory.getPkcs10FileChooser();
@@ -297,6 +297,7 @@ public class DGenerateCsr extends JEscDialog {
         }
 
         chooser.setDialogTitle(res.getString("DGenerateCsr.ChooseCsrFile.Title"));
+        chooser.setDialogType(SystemFileChooser.SAVE_DIALOG);
         chooser.setMultiSelectionEnabled(false);
 
         int rtnValue = chooser.showDialog(this, res.getString("DGenerateCsr.ChooseCsrFile.button"));

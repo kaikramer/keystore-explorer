@@ -304,6 +304,7 @@ public class DViewPem extends JResizableDialog {
 
             chooser.setCurrentDirectory(CurrentDirectory.get());
             chooser.setDialogTitle(title);
+            chooser.setDialogType(SystemFileChooser.SAVE_DIALOG);
             chooser.setMultiSelectionEnabled(false);
 
             int rtnValue = chooser.showDialog(this, res.getString("DViewPem.ChooseExportFile.button"));
