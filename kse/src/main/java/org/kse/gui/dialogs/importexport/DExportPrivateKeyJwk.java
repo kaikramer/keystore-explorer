@@ -364,6 +364,13 @@ public class DExportPrivateKeyJwk extends JEscDialog {
                                               JOptionPane.WARNING_MESSAGE);
                 return;
             }
+
+            if (firstPassword.isEmpty()) {
+                JOptionPane.showMessageDialog(this, res.getString("DExportPrivateKey.PasswordRequired.message"),
+                        res.getString("DExportPrivateKeyJwk.Simple.Title"),
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
         }
 
         jwkCompactFormat = jrbFmtCompact.isSelected();

@@ -393,6 +393,13 @@ public class DExportPrivateKeyPkcs8 extends JEscDialog {
                                               JOptionPane.WARNING_MESSAGE);
                 return;
             }
+
+            if (firstPassword.isEmpty()) {
+                JOptionPane.showMessageDialog(this, res.getString("DExportPrivateKey.PasswordRequired.message"),
+                        res.getString("DExportPrivateKeyPkcs8.Simple.Title"),
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
         }
 
         pemEncode = jcbExportPem.isSelected();
