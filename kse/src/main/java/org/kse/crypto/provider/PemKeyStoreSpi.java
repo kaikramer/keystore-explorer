@@ -51,6 +51,7 @@ import javax.security.auth.x500.X500Principal;
 import org.kse.KSE;
 import org.kse.crypto.CryptoException;
 import org.kse.crypto.keypair.KeyPairUtil;
+import org.kse.crypto.keystore.DecryptionRequiredException;
 import org.kse.crypto.privatekey.EncryptionType;
 import org.kse.crypto.privatekey.OpenSslPbeType;
 import org.kse.crypto.privatekey.OpenSslPvkUtil;
@@ -119,6 +120,9 @@ public class PemKeyStoreSpi extends KeyStoreSpi {
                         break;
 
                     case Pkcs8Util.PKCS8_ENC_PVK_PEM_TYPE:
+                        if (pass == null) {
+                            throw new DecryptionRequiredException();
+                        }
                         keys.add(new Entry(Pkcs8Util.loadEncrypted(pem.getContent(), pass), false));
                         break;
 
@@ -127,6 +131,9 @@ public class PemKeyStoreSpi extends KeyStoreSpi {
                     case OpenSslPvkUtil.OPENSSL_DSA_PVK_PEM_TYPE:
                         PrivateKey key;
                         if (OpenSslPvkUtil.getEncryptionType(pem) == EncryptionType.ENCRYPTED) {
+                            if (pass == null) {
+                                throw new DecryptionRequiredException();
+                            }
                             key = OpenSslPvkUtil.loadEncrypted(pem, pass);
                         } else {
                             key = OpenSslPvkUtil.load(pem.getContent());

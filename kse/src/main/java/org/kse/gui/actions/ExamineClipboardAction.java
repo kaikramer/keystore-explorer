@@ -189,7 +189,7 @@ public class ExamineClipboardAction extends KeyStoreExplorerAction {
             case PEM_KS:
             case PKCS12_KS:
                 OpenAction openAction = new OpenAction(kseFrame);
-                openAction.openKeyStoreFromClipboard(dataAsBytes);
+                openAction.openKeyStoreFromClipboard(dataAsBytes, fileType);
                 break;
             case JCEKS_KS:
             case JKS_KS:
