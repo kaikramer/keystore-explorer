@@ -81,7 +81,7 @@ import org.kse.gui.CursorUtil;
 import org.kse.gui.KseFrame;
 import org.kse.gui.MiGUtil;
 import org.kse.gui.PlatformUtil;
-import org.kse.gui.actions.ExportTrustedCertificateAction;
+import org.kse.gui.actions.ExportKeyPairCertificateChainAction;
 import org.kse.gui.actions.ImportTrustedCertificateAction;
 import org.kse.gui.actions.VerifyCertificateAction;
 import org.kse.gui.components.JResizableDialog;
@@ -155,7 +155,7 @@ public class DViewCertificate extends JResizableDialog {
     private JButton jbOK;
     private JButton jbVerify;
 
-    private X509Certificate[] chain;
+    private X509Certificate[] certs;
 
     /**
      * Creates a new DViewCertificate dialog.
@@ -172,7 +172,7 @@ public class DViewCertificate extends JResizableDialog {
         super(parent, title, Dialog.ModalityType.MODELESS);
         this.kseFrame = kseFrame;
         this.importExport = importExport;
-        this.chain = certs;
+        this.certs = certs;
         initComponents(certs);
     }
 
@@ -447,7 +447,14 @@ public class DViewCertificate extends JResizableDialog {
 
     private void verifyPressed() {
 
-        X509Certificate cert = getSelectedCertificate();
+        // certs could be a big collection of unrelated certs, but the VerifyCertificateAction
+        // requires a valid chain. Find the selected chain, if not, use the null handling
+        // built into VerifyCertificateAction for using the selected alias.
+        X509Certificate cert = null;
+        X509Certificate[] chain = getSelectedCertificateChain();
+        if (chain != null) {
+            cert = chain[0];
+        }
         new VerifyCertificateAction(kseFrame, cert, chain).actionPerformed(null);
     }
 
@@ -551,6 +558,26 @@ public class DViewCertificate extends JResizableDialog {
         }
 
         return (X509Certificate) ((DefaultMutableTreeNode) selections[0].getLastPathComponent()).getUserObject();
+    }
+
+    private X509Certificate[] getSelectedCertificateChain() {
+        TreePath[] selections = jtrHierarchy.getSelectionPaths();
+
+        if (selections == null) {
+            return null;
+        }
+
+        List<X509Certificate> chain = new ArrayList<>();
+
+        TreePath treePath = selections[0];
+        // Halt once the root node is reached since the root TreePath does not have
+        // a user object.
+        while (treePath.getParentPath() != null) {
+            chain.add((X509Certificate) ((DefaultMutableTreeNode) treePath.getLastPathComponent()).getUserObject());
+            treePath = treePath.getParentPath();
+        }
+
+        return chain.toArray(X509Certificate[]::new);
     }
 
     private static long getDateDiffInDays(Date startDate, Date endDate) {
@@ -756,8 +783,8 @@ public class DViewCertificate extends JResizableDialog {
     }
 
     private void exportPressed() {
-        X509Certificate cert = getSelectedCertificate();
-        new ExportTrustedCertificateAction(kseFrame, cert).actionPerformed(null);
+        X509Certificate[] chain = getSelectedCertificateChain();
+        new ExportKeyPairCertificateChainAction(kseFrame, chain).actionPerformed(null);
     }
 
     private void okPressed() {

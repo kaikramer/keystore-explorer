@@ -45,6 +45,7 @@ import org.kse.utilities.history.KeyStoreHistory;
  */
 public class ExportKeyPairCertificateChainAction extends KeyStoreExplorerAction {
     private static final long serialVersionUID = 1L;
+    private X509Certificate[] chainFromConstructor;
 
     /**
      * Construct action.
@@ -52,7 +53,19 @@ public class ExportKeyPairCertificateChainAction extends KeyStoreExplorerAction 
      * @param kseFrame KeyStore Explorer frame
      */
     public ExportKeyPairCertificateChainAction(KseFrame kseFrame) {
+        this(kseFrame, null);
+    }
+
+    /**
+     * Construct action.
+     *
+     * @param kseFrame KeyStore Explorer frame
+     * @param chain    Certificate chain to be exported. If null, the currently selected keystore entry is used.
+     */
+    public ExportKeyPairCertificateChainAction(KseFrame kseFrame, X509Certificate[] chain) {
         super(kseFrame);
+
+        chainFromConstructor = chain;
 
         putValue(LONG_DESCRIPTION, res.getString("ExportKeyPairCertificateChainAction.statusbar"));
         putValue(NAME, res.getString("ExportKeyPairCertificateChainAction.text"));
@@ -69,9 +82,17 @@ public class ExportKeyPairCertificateChainAction extends KeyStoreExplorerAction 
         File exportFile = null;
 
         try {
-            String alias = kseFrame.getSelectedEntryAlias();
+            String alias;
+            boolean isChain;
+            if (chainFromConstructor == null) {
+                alias = kseFrame.getSelectedEntryAlias();
+                isChain = true;
+            } else {
+                alias = X509CertUtil.getCertificateAlias(chainFromConstructor[0]);
+                isChain = chainFromConstructor.length > 1;
+            }
 
-            DExportCertificates dExportCertificates = new DExportCertificates(frame, alias, true);
+            DExportCertificates dExportCertificates = new DExportCertificates(frame, alias, isChain);
             dExportCertificates.setLocationRelativeTo(frame);
             dExportCertificates.setVisible(true);
 
@@ -86,7 +107,10 @@ public class ExportKeyPairCertificateChainAction extends KeyStoreExplorerAction 
             byte[] encoded = null;
 
             if (exportChain) {
-                X509Certificate[] certChain = getCertificateChain(alias);
+                X509Certificate[] certChain = chainFromConstructor;
+                if (certChain == null) {
+                    certChain = getCertificateChain(alias);
+                }
 
                 if (dExportCertificates.exportFormatX509()) {
                     encoded = X509CertUtil.getCertsEncodedX509Pem(certChain).getBytes();
