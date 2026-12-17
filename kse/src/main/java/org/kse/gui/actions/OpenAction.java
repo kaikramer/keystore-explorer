@@ -31,7 +31,9 @@ import com.formdev.flatlaf.util.SystemFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
+import org.kse.crypto.filetype.CryptoFileType;
 import org.kse.crypto.filetype.CryptoFileUtil;
+import org.kse.crypto.keystore.DecryptionRequiredException;
 import org.kse.crypto.keystore.KeyStoreLoadException;
 import org.kse.crypto.keystore.KeyStoreType;
 import org.kse.crypto.keystore.KeyStoreUtil;
@@ -143,6 +145,7 @@ public class OpenAction extends KeyStoreExplorerAction {
 
             KseKeyStore openedKeyStore;
             boolean firstTry = true;
+            boolean firstLoadAttempt = true;
             while (true) {
                 boolean passwordManagerWanted = false;
 
@@ -151,19 +154,27 @@ public class OpenAction extends KeyStoreExplorerAction {
 
                 // show password dialog if no default password was passed or if last try to unlock ks has failed
                 if (password == null) {
-                    DGetPassword dGetPassword = new DGetPassword(frame, MessageFormat.format(
-                            res.getString("OpenAction.UnlockKeyStore.Title"), keyStoreFile.getName()),
-                            askForPasswordManager, keyStoreType);
-                    dGetPassword.setLocationRelativeTo(frame);
-                    dGetPassword.setVisible(true);
+                    // Bypass the password request for PEM files on the first attempt to
+                    // load the key store when a default password is not provided. If the
+                    // PEM file requires a password the PemKeyStoreSpi will throw the
+                    // DecryptionRequiredException triggering another load attempt.
+                    if (KeyStoreType.PEM != keyStoreType || !firstLoadAttempt) {
+                        DGetPassword dGetPassword = new DGetPassword(frame, MessageFormat.format(
+                                res.getString("OpenAction.UnlockKeyStore.Title"), keyStoreFile.getName()),
+                                askForPasswordManager, keyStoreType);
+                        dGetPassword.setLocationRelativeTo(frame);
+                        dGetPassword.setVisible(true);
 
-                    password = dGetPassword.getPassword();
-                    passwordManagerWanted = dGetPassword.isPasswordManagerWanted();
-                }
+                        password = dGetPassword.getPassword();
+                        passwordManagerWanted = dGetPassword.isPasswordManagerWanted();
 
-                // user did not enter password -> abort
-                if (password == null) {
-                    return;
+                        // user did not enter password -> abort
+                        if (password == null) {
+                            return;
+                        }
+                    } else {
+                        password = new Password(new char[0]);
+                    }
                 }
 
                 // try to load keystore
@@ -187,12 +198,17 @@ public class OpenAction extends KeyStoreExplorerAction {
                             return;
                         }
                     }
+                } catch (DecryptionRequiredException e) {
+                    // The keystore requires a password for decryption.
+                    // Catch the exception to silently ask for a password
+                    // on the next loop iteration.
                 }
 
                 // failure, reset password
                 password.nullPassword();
                 password = null;
                 firstTry = false;
+                firstLoadAttempt = false;
             }
 
             if (openedKeyStore == null) {
@@ -230,29 +246,40 @@ public class OpenAction extends KeyStoreExplorerAction {
      * Open the supplied KeyStore from the clip board.
      *
      * @param keyStoreData The KeyStore data from clip board
+     * @param fileType     The detected file type
      */
-    public void openKeyStoreFromClipboard(byte[] keyStoreData) {
+    public void openKeyStoreFromClipboard(byte[] keyStoreData, CryptoFileType fileType) {
         clipboardCount++;
         String keyStoreName = MessageFormat.format(res.getString("OpenAction.Clipboard"), clipboardCount);
 
         try {
             Password password = null;
+            boolean firstLoadAttempt = true;
 
             KseKeyStore openedKeyStore;
             while (true) {
-                boolean passwordManagerWanted = false;
 
-                DGetPassword dGetPassword = new DGetPassword(frame, MessageFormat.format(
-                        res.getString("OpenAction.UnlockKeyStore.Title"), keyStoreName),
-                        passwordManagerWanted);
-                dGetPassword.setLocationRelativeTo(frame);
-                dGetPassword.setVisible(true);
+                // Bypass the password request for PEM files on the first
+                // attempt to load the key store. If the PEM file requires
+                // a password the PemKeyStoreSpi will throw the
+                // DecryptionRequiredException triggering another load attempt.
+                if (CryptoFileType.PEM_KS != fileType || !firstLoadAttempt) {
+                    boolean passwordManagerWanted = false;
 
-                password = dGetPassword.getPassword();
+                    DGetPassword dGetPassword = new DGetPassword(frame, MessageFormat.format(
+                            res.getString("OpenAction.UnlockKeyStore.Title"), keyStoreName),
+                            passwordManagerWanted);
+                    dGetPassword.setLocationRelativeTo(frame);
+                    dGetPassword.setVisible(true);
 
-                // user did not enter password -> abort
-                if (password == null) {
-                    return;
+                    password = dGetPassword.getPassword();
+
+                    // user did not enter password -> abort
+                    if (password == null) {
+                        return;
+                    }
+                } else {
+                    password = new Password(new char[0]);
                 }
 
                 // try to load keystore
@@ -264,11 +291,16 @@ public class OpenAction extends KeyStoreExplorerAction {
                     if (tryAgainChoice == JOptionPane.NO_OPTION) {
                         return;
                     }
+                } catch (DecryptionRequiredException e) {
+                    // The keystore requires a password for decryption.
+                    // Catch the exception to silently ask for a password
+                    // on the next loop iteration.
                 }
 
                 // failure, reset password
                 password.nullPassword();
                 password = null;
+                firstLoadAttempt = false;
             }
 
             if (openedKeyStore == null) {
