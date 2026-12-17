@@ -310,6 +310,7 @@ public class DExportKeyPair extends JEscDialog {
         }
 
         chooser.setDialogTitle(res.getString("DExportKeyPair.ChooseExportFile.Title"));
+        chooser.setDialogType(SystemFileChooser.SAVE_DIALOG);
         chooser.setMultiSelectionEnabled(false);
 
         int rtnValue = chooser.showDialog(this, res.getString("DExportKeyPair.ChooseExportFile.button"));

@@ -196,6 +196,7 @@ public class DExportCsv extends JEscDialog {
         }
 
         chooser.setDialogTitle(res.getString("DExportCsv.ChooseExportFile.Title"));
+        chooser.setDialogType(SystemFileChooser.SAVE_DIALOG);
         chooser.setMultiSelectionEnabled(false);
 
         int rtnValue = chooser.showDialog(this, res.getString("DExportCsv.ChooseExportFile.button"));

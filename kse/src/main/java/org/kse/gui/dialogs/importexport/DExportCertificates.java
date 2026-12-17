@@ -436,6 +436,7 @@ public class DExportCertificates extends JEscDialog {
         }
 
         chooser.setDialogTitle(res.getString("DExportCertificates.ChooseExportFile.Title"));
+        chooser.setDialogType(SystemFileChooser.SAVE_DIALOG);
         chooser.setMultiSelectionEnabled(false);
 
         int rtnValue = chooser.showDialog(this, res.getString("DExportCertificates.ChooseExportFile.button"));

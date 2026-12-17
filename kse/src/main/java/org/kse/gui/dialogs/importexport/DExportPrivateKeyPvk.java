@@ -359,6 +359,7 @@ public class DExportPrivateKeyPvk extends JEscDialog {
         }
 
         chooser.setDialogTitle(res.getString("DExportPrivateKeyPvk.ChooseExportFile.Title"));
+        chooser.setDialogType(SystemFileChooser.SAVE_DIALOG);
         chooser.setMultiSelectionEnabled(false);
 
         int rtnValue = chooser.showDialog(this, res.getString("DExportPrivateKeyPvk.ChooseExportFile.button"));

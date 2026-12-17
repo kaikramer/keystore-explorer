@@ -205,6 +205,7 @@ public class DViewDHParameters extends JEscDialog {
         SystemFileChooser chooser = FileChooserFactory.getPemFileChooser();
         chooser.setCurrentDirectory(CurrentDirectory.get());
         chooser.setDialogTitle(title);
+        chooser.setDialogType(SystemFileChooser.SAVE_DIALOG);
         chooser.setMultiSelectionEnabled(false);
 
         int rtnValue = chooser.showDialog(this, res.getString("DViewDHParameters.ChooseExportFile.button"));

@@ -444,12 +444,21 @@ public class DSignFile extends JEscDialog {
      */
     private void outputFileBrowsePressed() {
         SystemFileChooser chooser = FileChooserFactory.getSignatureFileChooser();
-        chooser.setDialogTitle(res.getString("DSignFile.ChooseOutputFile.Title"));
-        chooser.setCurrentDirectory(CurrentDirectory.get());
-        chooser.setMultiSelectionEnabled(false);
-        chooser.setApproveButtonText(res.getString("DSignFile.OutputFileChooser.button"));
 
-        int rtnValue = chooser.showOpenDialog(this);
+        File currentOutputFile = new File(jtfOutputFile.getText().trim());
+
+        if ((currentOutputFile.getParentFile() != null) && (currentOutputFile.getParentFile().exists())) {
+            chooser.setCurrentDirectory(currentOutputFile.getParentFile());
+            chooser.setSelectedFile(currentOutputFile);
+        } else {
+            chooser.setCurrentDirectory(CurrentDirectory.get());
+        }
+
+        chooser.setDialogTitle(res.getString("DSignFile.ChooseOutputFile.Title"));
+        chooser.setDialogType(SystemFileChooser.SAVE_DIALOG);
+        chooser.setMultiSelectionEnabled(false);
+
+        int rtnValue = chooser.showDialog(this, res.getString("DSignFile.OutputFileChooser.button"));
         if (rtnValue == SystemFileChooser.APPROVE_OPTION) {
             File chosenFile = chooser.getSelectedFile();
             CurrentDirectory.updateForFile(chosenFile);
