@@ -163,9 +163,55 @@ dependencies {
 }
 
 tasks.test {
-    useJUnitPlatform()
+    useJUnitPlatform {
+        excludeTags("columnWindow")
+    }
+    val mockitoAgent = configurations.testRuntimeClasspath.get().find { it.name.contains("mockito-core") }
+    jvmArgs("-javaagent:${mockitoAgent}", "-Djava.awt.headless=true")
+}
+
+// Writes a report about the column widths of the keystore table for every scenario of the column width tests.
+// Failures do not break the build, so that reports are also written while working on the algorithm.
+tasks.register<Test>("columnWidthTest") {
+    description = "Reports how well the column widths of the keystore table fit for different scenarios."
+    group = "verification"
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    useJUnitPlatform {
+        includeTags("columnQuality")
+    }
+    ignoreFailures = true
+    val mockitoAgent = configurations.testRuntimeClasspath.get().find { it.name.contains("mockito-core") }
+    jvmArgs("-javaagent:${mockitoAgent}", "-Djava.awt.headless=true")
+    val reportDir = layout.buildDirectory.dir("reports/column-widths")
+    systemProperty("kse.columnWidthReportDir", reportDir.get().asFile.absolutePath)
+    outputs.dir(reportDir)
+    doFirst {
+        delete(reportDir)
+    }
+    outputs.upToDateWhen { false }
+}
+
+// Checks that the window-less table used by the column width tests behaves like the table in the application.
+// Opens the main window of the application, so it needs a display and is not part of the normal test run.
+tasks.register<Test>("columnWidthWindowCheck") {
+    description = "Compares the column widths of the keystore table in the application with the window-less tests."
+    group = "verification"
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    useJUnitPlatform {
+        includeTags("columnWindow")
+    }
     val mockitoAgent = configurations.testRuntimeClasspath.get().find { it.name.contains("mockito-core") }
     jvmArgs("-javaagent:${mockitoAgent}")
+    // the application must use default settings instead of the settings of the user
+    val configDir = layout.buildDirectory.dir("tmp/columnWidthWindowCheck/config")
+    environment("KSE_CONFIG_DIR", configDir.get().asFile.absolutePath)
+    doFirst {
+        configDir.get().asFile.mkdirs()
+        configDir.get().file("config.json").asFile.writeText("{}")
+    }
+    outputs.upToDateWhen { false }
 }
 
 tasks.jar {
