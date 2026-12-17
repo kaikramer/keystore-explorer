@@ -165,7 +165,32 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
     val mockitoAgent = configurations.testRuntimeClasspath.get().find { it.name.contains("mockito-core") }
-    jvmArgs("-javaagent:${mockitoAgent}")
+    jvmArgs("-javaagent:${mockitoAgent}", "-Djava.awt.headless=true")
+}
+
+// Writes a report about the column widths of the keystore table for every scenario of the column width tests.
+// Failures do not break the build, so that reports are also written while working on the algorithm.
+tasks.register<Test>("columnWidthTest") {
+    description = "Reports how well the column widths of the keystore table fit for different scenarios."
+    group = "verification"
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    useJUnitPlatform {
+        includeTags("columnQuality")
+    }
+    // the widths depend on the texts and date formats of the locale
+    systemProperty("user.language", "en")
+    systemProperty("user.country", "US")
+    ignoreFailures = true
+    val mockitoAgent = configurations.testRuntimeClasspath.get().find { it.name.contains("mockito-core") }
+    jvmArgs("-javaagent:${mockitoAgent}", "-Djava.awt.headless=true")
+    val reportDir = layout.buildDirectory.dir("reports/column-widths")
+    systemProperty("kse.columnWidthReportDir", reportDir.get().asFile.absolutePath)
+    outputs.dir(reportDir)
+    doFirst {
+        delete(reportDir)
+    }
+    outputs.upToDateWhen { false }
 }
 
 tasks.jar {
