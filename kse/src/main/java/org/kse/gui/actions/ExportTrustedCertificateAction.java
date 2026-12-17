@@ -46,7 +46,6 @@ import org.kse.utilities.history.KeyStoreHistory;
 public class ExportTrustedCertificateAction extends KeyStoreExplorerAction {
 
     private static final long serialVersionUID = 1L;
-    private X509Certificate certFromConstructor;
 
     /**
      * Construct action.
@@ -54,19 +53,7 @@ public class ExportTrustedCertificateAction extends KeyStoreExplorerAction {
      * @param kseFrame KeyStore Explorer frame
      */
     public ExportTrustedCertificateAction(KseFrame kseFrame) {
-        this(kseFrame, null);
-    }
-
-    /**
-     * Construct action.
-     *
-     * @param kseFrame KeyStore Explorer frame
-     * @param cert     Certificate to be exported. If null, the currently selected keystore entry is used.
-     */
-    public ExportTrustedCertificateAction(KseFrame kseFrame, X509Certificate cert) {
         super(kseFrame);
-
-        this.certFromConstructor = cert;
 
         putValue(LONG_DESCRIPTION, res.getString("ExportTrustedCertificateAction.statusbar"));
         putValue(NAME, res.getString("ExportTrustedCertificateAction.text"));
@@ -83,17 +70,9 @@ public class ExportTrustedCertificateAction extends KeyStoreExplorerAction {
         File exportFile = null;
 
         try {
-            DExportCertificates dExportCertificates = null;
-            X509Certificate cert = null;
-            if (certFromConstructor == null) {
-                String alias = kseFrame.getSelectedEntryAlias();
-                dExportCertificates = new DExportCertificates(frame, alias, false);
-                cert = getCertificate(alias);
-            } else {
-                cert = certFromConstructor;
-                dExportCertificates = new DExportCertificates(frame, X509CertUtil.getCertificateAlias(cert), false);
-            }
+            String alias = kseFrame.getSelectedEntryAlias();
 
+            DExportCertificates dExportCertificates = new DExportCertificates(frame, alias, false);
             dExportCertificates.setLocationRelativeTo(frame);
             dExportCertificates.setVisible(true);
 
@@ -107,6 +86,7 @@ public class ExportTrustedCertificateAction extends KeyStoreExplorerAction {
 
             byte[] encoded = null;
 
+            X509Certificate cert = getCertificate(alias);
             if (dExportCertificates.exportFormatX509()) {
                 if (pemEncode) {
                     encoded = X509CertUtil.getCertEncodedX509Pem(cert).getBytes();
