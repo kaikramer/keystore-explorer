@@ -20,6 +20,8 @@
 
 package org.kse.gui.preferences.data;
 
+import org.bouncycastle.asn1.sec.SECNamedCurves;
+import org.kse.crypto.ecc.CurveSet;
 import org.kse.crypto.keypair.KeyPairType;
 import org.kse.crypto.secretkey.PasswordType;
 import org.kse.crypto.secretkey.SecretKeyType;
@@ -30,9 +32,9 @@ import org.kse.crypto.secretkey.SecretKeyType;
 public class KeyGenerationSettings {
 
     private KeyPairType keyPairType = KeyPairType.RSA;
-    private int keyPairSize = 2048;
-    private String ecCurveSet = "";
-    private String ecCurveName = "";
+    private int keyPairSize = 3072;
+    private String ecCurveSet = CurveSet.SEC.getVisibleName();
+    private String ecCurveName = SECNamedCurves.getName(SECNamedCurves.getOID("secp384r1"));
     private KeyPairType mlDSAParameterSet = KeyPairType.MLDSA44;
     private KeyPairType mlKEMParameterSet = KeyPairType.MLKEM768; // NIST recommended default
     private KeyPairType slhDsaParameterSet = KeyPairType.SLHDSA_SHA2_128F;

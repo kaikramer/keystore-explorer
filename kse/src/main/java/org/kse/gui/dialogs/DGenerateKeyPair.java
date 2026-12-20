@@ -45,6 +45,7 @@ import javax.swing.JTabbedPane;
 import javax.swing.KeyStroke;
 import javax.swing.SpinnerNumberModel;
 
+import org.bouncycastle.asn1.sec.SECNamedCurves;
 import org.kse.crypto.ecc.CurveSet;
 import org.kse.crypto.ecc.EccUtil;
 import org.kse.crypto.ecc.EdDSACurves;
@@ -743,9 +744,9 @@ public class DGenerateKeyPair extends JEscDialog {
     public static void main(String[] args) throws Exception {
         KeyGenerationSettings defaults = new KeyGenerationSettings();
         defaults.setKeyPairType(KeyPairType.RSA);
-        defaults.setKeyPairSize(2048);
-        defaults.setEcCurveSet("");
-        defaults.setEcCurveName("");
+        defaults.setKeyPairSize(3072);
+        defaults.setEcCurveSet(CurveSet.SEC.getVisibleName());
+        defaults.setEcCurveName(SECNamedCurves.getName(SECNamedCurves.getOID("secp384r1")));
         DGenerateKeyPair dialog = new DGenerateKeyPair(new JFrame(), KeyStoreType.BKS, defaults, false);
         DialogViewer.run(dialog);
     }
