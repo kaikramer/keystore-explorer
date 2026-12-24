@@ -37,7 +37,7 @@ import org.kse.crypto.keypair.KeyPairType;
 import org.kse.gui.PlatformUtil;
 
 /**
- * UI elements used by {@link org.kse.gui.dialogs.DGenerateKeyPair}
+ * UI elements used by {@link DGenerateKeyPair}
  * to generate PQ key pairs
  * <p>
  * Holds a radio button and combo box for picking a PQ {@link KeyPairType},

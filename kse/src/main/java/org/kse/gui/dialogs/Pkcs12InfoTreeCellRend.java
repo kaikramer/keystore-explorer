@@ -19,9 +19,11 @@
  */
 package org.kse.gui.dialogs;
 
+import org.kse.gui.util.KseIcon;
+
 import java.awt.Component;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JLabel;
 import javax.swing.JTree;
 import javax.swing.tree.DefaultMutableTreeNode;
@@ -57,35 +59,35 @@ public class Pkcs12InfoTreeCellRend extends DefaultTreeCellRenderer {
 
         // Get the correct icon for the node and set any tool tip text
         DefaultMutableTreeNode node = (DefaultMutableTreeNode) value;
-        ImageIcon icon = null;
+        Icon icon = null;
 
         if (node.getLevel() == 1) {
             TreeNode parent = node.getParent();
             int index = parent.getIndex(node);
 
             if (index == 0) {
-                icon = new ImageIcon(getClass().getResource("images/file_node.png"));
+                icon = new KseIcon(getClass().getResource("images/file_node.png"));
             } else if (index == 1) {
-                icon = new ImageIcon(getClass().getResource("images/type_node.png"));
+                icon = new KseIcon(getClass().getResource("images/type_node.png"));
             } else if (value.toString().contains("MAC")) {
-                icon = new ImageIcon(getClass().getResource("images/mac.png"));
+                icon = new KseIcon(getClass().getResource("images/mac.png"));
             } else if (value.toString().contains("PKCS#7 Data")) {
-                icon = new ImageIcon(getClass().getResource("images/data.png"));
+                icon = new KseIcon(getClass().getResource("images/data.png"));
             } else if (value.toString().contains("PKCS#7 Encrypted Data")) {
-                icon = new ImageIcon(getClass().getResource("images/encr_data.png"));
+                icon = new KseIcon(getClass().getResource("images/encr_data.png"));
             } else {
-                icon = new ImageIcon(getClass().getResource("images/entry_node.png"));
+                icon = new KseIcon(getClass().getResource("images/entry_node.png"));
             }
         } else {
 
             if (value.toString().contains("Certificate Bag")) {
-                icon = new ImageIcon(getClass().getResource("images/certificates_node.png"));
+                icon = new KseIcon(getClass().getResource("images/certificates_node.png"));
             } else if (value.toString().contains("Key Bag")) {
-                icon = new ImageIcon(getClass().getResource("images/privatekey_node.png"));
+                icon = new KseIcon(getClass().getResource("images/privatekey_node.png"));
             } else if (value.toString().contains("Bag Attributes")) {
-                icon = new ImageIcon(getClass().getResource("images/bag_attributes.png"));
+                icon = new KseIcon(getClass().getResource("images/bag_attributes.png"));
             } else {
-                icon = new ImageIcon(getClass().getResource("images/default_node.png"));
+                icon = new KseIcon(getClass().getResource("images/default_node.png"));
             }
         }
 

@@ -25,8 +25,6 @@ import java.awt.event.KeyEvent;
 import java.io.File;
 import java.util.Arrays;
 import java.util.stream.Collectors;
-
-import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
 import org.kse.InstanceManager;
@@ -35,6 +33,7 @@ import org.kse.gui.KseFrame;
 import org.kse.gui.KseRestart;
 import org.kse.gui.passwordmanager.PasswordManager;
 import org.kse.gui.preferences.PreferencesManager;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Action to exit.
@@ -55,7 +54,7 @@ public class ExitAction extends CloseAllAction {
         putValue(NAME, res.getString("ExitAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("ExitAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/exit.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/exit.png"))));
     }
 
     /**

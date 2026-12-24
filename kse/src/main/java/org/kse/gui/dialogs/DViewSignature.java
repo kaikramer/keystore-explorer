@@ -43,6 +43,7 @@ import java.util.Map;
 import java.util.ResourceBundle;
 
 import javax.swing.JButton;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
@@ -616,7 +617,7 @@ public class DViewSignature extends JResizableDialog {
         List<KseSignerInformation> signers = CmsUtil.convertSignerInformations(signedData.getSignerInfos().getSigners(),
                 new JcaCertStore(Arrays.asList(certs)), signedData);
 
-        DViewSignature dialog = new DViewSignature(new javax.swing.JFrame(), "Title", signers, null, new KseFrame());
+        DViewSignature dialog = new DViewSignature(new JFrame(), "Title", signers, null, new KseFrame());
         DialogViewer.run(dialog);
     }
 }

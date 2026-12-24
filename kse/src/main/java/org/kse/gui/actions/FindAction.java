@@ -26,8 +26,6 @@ import java.text.MessageFormat;
 import java.util.Enumeration;
 import java.util.HashSet;
 import java.util.Set;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
@@ -35,6 +33,7 @@ import org.kse.crypto.keystore.KseKeyStore;
 import org.kse.gui.KseFrame;
 import org.kse.gui.dialogs.DFindKeyStoreEntry;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 
 /**
@@ -55,7 +54,7 @@ public class FindAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("FindAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("FindAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/find.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/find.png"))));
     }
 
     @Override

@@ -32,7 +32,6 @@ import java.security.cert.X509Certificate;
 import java.text.MessageFormat;
 
 import javax.security.auth.x500.X500Principal;
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import org.bouncycastle.asn1.x509.Certificate;
@@ -53,6 +52,7 @@ import org.kse.gui.KseFrame;
 import org.kse.gui.dialogs.DGenerateCsr;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 
@@ -74,7 +74,7 @@ public class GenerateCsrAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("GenerateCsrAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("GenerateCsrAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/gencsr.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/gencsr.png"))));
     }
 
     /**

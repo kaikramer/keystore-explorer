@@ -22,7 +22,7 @@ package org.kse.gui.oid;
 import java.awt.Container;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -32,6 +32,7 @@ import javax.swing.JTextField;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.kse.gui.CursorUtil;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.oid.InvalidObjectIdException;
 import org.kse.utilities.oid.ObjectIdUtil;
 
@@ -66,7 +67,7 @@ public class JObjectId extends JPanel {
         jtfObjectId = new JTextField(25);
         jtfObjectId.setEditable(false);
 
-        ImageIcon editIcon = new ImageIcon(getClass().getResource("images/edit_object_id.png"));
+        Icon editIcon = new KseIcon(getClass().getResource("images/edit_object_id.png"));
         jbEditObjectId = new JButton(editIcon);
         jbEditObjectId.setToolTipText(res.getString("JObjectId.jbEditObjectId.tooltip"));
         jbEditObjectId.addActionListener(evt -> {
@@ -78,7 +79,7 @@ public class JObjectId extends JPanel {
             }
         });
 
-        ImageIcon clearIcon = new ImageIcon(getClass().getResource("images/clear_object_id.png"));
+        Icon clearIcon = new KseIcon(getClass().getResource("images/clear_object_id.png"));
         jbClearObjectId = new JButton(clearIcon);
         jbClearObjectId.setToolTipText(res.getString("JObjectId.jbClearObjectId.tooltip"));
         jbClearObjectId.addActionListener(evt -> {

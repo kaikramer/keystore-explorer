@@ -30,6 +30,7 @@ import javax.swing.AbstractAction;
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -393,6 +394,6 @@ public class DGeneralNameChooser extends JEscDialog {
     }
 
     public static void main(String[] args) throws Exception {
-        DialogViewer.run(new DGeneralNameChooser(new javax.swing.JFrame(), "GeneralNameChooser", null));
+        DialogViewer.run(new DGeneralNameChooser(new JFrame(), "GeneralNameChooser", null));
     }
 }

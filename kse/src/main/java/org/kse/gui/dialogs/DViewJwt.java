@@ -31,14 +31,11 @@ import java.awt.event.FocusListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.security.PublicKey;
 import java.security.interfaces.ECPublicKey;
 import java.security.interfaces.RSAPublicKey;
 import java.text.ParseException;
 import java.util.Base64;
-import java.util.Objects;
 import java.util.ResourceBundle;
 
 import javax.swing.JButton;
@@ -366,7 +363,7 @@ public class DViewJwt extends JEscDialog {
                         vIGR1byBkb2xvcmVzIGV0IGVhIHJlYnVtLiBTdGV0IGNsaXRhIGthc2QgZ3ViZXJncmVuLCBubyBzZWEgdGFraW1hdGEgc2\
                         FuY3R1cyBlc3QuIn0.Sq8lk_ttByKnAGoISCgUg6eGnALTOKpHVWgMXp_4LoE""");
 
-        DViewJwt dialog = new DViewJwt(new javax.swing.JFrame(), jwt);
+        DViewJwt dialog = new DViewJwt(new JFrame(), jwt);
         DialogViewer.run(dialog);
     }
 

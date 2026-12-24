@@ -41,8 +41,6 @@ import java.text.MessageFormat;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
@@ -73,6 +71,7 @@ import org.kse.gui.error.DProblem;
 import org.kse.gui.error.Problem;
 import org.kse.gui.password.DGetPassword;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.net.Downloader;
 
 import com.nimbusds.jwt.JWT;
@@ -99,7 +98,7 @@ public class ExamineClipboardAction extends KeyStoreExplorerAction {
         putValue(LONG_DESCRIPTION, res.getString("ExamineClipboardAction.statusbar"));
         putValue(NAME, res.getString("ExamineClipboardAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("ExamineClipboardAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/examineclipboard.png"))));
     }
 

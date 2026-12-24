@@ -249,7 +249,7 @@ public class DDistinguishedNameChooser extends JEscDialog {
     }
 
     public static void main(String[] args) throws Exception {
-        DDistinguishedNameChooser dialog = new DDistinguishedNameChooser(new javax.swing.JFrame(), "DN Chooser",
+        DDistinguishedNameChooser dialog = new DDistinguishedNameChooser(new JFrame(), "DN Chooser",
                                                                          new X500Name(
                                                                                  "CN=test, OU=Development, OU=Software, O=ACME Ltd., C=UK, E=test@example.com"),
                                                                          true);

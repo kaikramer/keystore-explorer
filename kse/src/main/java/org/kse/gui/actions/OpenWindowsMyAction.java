@@ -22,12 +22,11 @@ package org.kse.gui.actions;
 
 import java.awt.Toolkit;
 import java.awt.event.InputEvent;
-
-import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
 import org.kse.crypto.keystore.MsCapiStoreType;
 import org.kse.gui.KseFrame;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Action to open the Windows-MY (current user) MS CAPI KeyStore.
@@ -50,7 +49,7 @@ public class OpenWindowsMyAction extends OpenMsCapiAction {
         putValue(LONG_DESCRIPTION, res.getString("OpenWindowsMyAction.statusbar"));
         putValue(NAME, res.getString("OpenWindowsMyAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("OpenWindowsMyAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/openmscapi.png"))));
     }
 

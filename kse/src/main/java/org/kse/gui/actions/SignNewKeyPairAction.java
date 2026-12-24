@@ -24,13 +24,12 @@ import java.security.PrivateKey;
 import java.security.cert.Certificate;
 import java.security.cert.X509Certificate;
 
-import javax.swing.ImageIcon;
-
 import org.kse.crypto.keystore.KseKeyStore;
 import org.kse.crypto.x509.X509CertUtil;
 import org.kse.gui.KseFrame;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 
@@ -53,7 +52,7 @@ public class SignNewKeyPairAction extends KeyStoreExplorerAction {
         putValue(LONG_DESCRIPTION, res.getString("SignNewKeyPairAction.statusbar"));
         putValue(NAME, res.getString("SignNewKeyPairAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("SignNewKeyPairAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/signnewkeypair.png"))));
     }
 

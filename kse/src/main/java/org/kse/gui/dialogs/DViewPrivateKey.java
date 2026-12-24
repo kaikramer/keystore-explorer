@@ -366,7 +366,7 @@ public class DViewPrivateKey extends JEscDialog {
         KeyPair keyPair = keyGen.genKeyPair();
 
         PrivateKey privKey = keyPair.getPrivate();
-        DViewPrivateKey dialog = new DViewPrivateKey(new javax.swing.JFrame(), "Title", "private", privKey, null, Optional.empty());
+        DViewPrivateKey dialog = new DViewPrivateKey(new JFrame(), "Title", "private", privKey, null, Optional.empty());
         DialogViewer.run(dialog);
     }
 }

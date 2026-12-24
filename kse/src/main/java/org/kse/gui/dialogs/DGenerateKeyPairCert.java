@@ -499,7 +499,7 @@ public class DGenerateKeyPairCert extends JEscDialog {
         keyGen.initialize(1024);
         KeyPair keyPair = keyGen.genKeyPair();
 
-        DGenerateKeyPairCert dialog = new DGenerateKeyPairCert(new javax.swing.JFrame(), null, "test", keyPair,
+        DGenerateKeyPairCert dialog = new DGenerateKeyPairCert(new JFrame(), null, "test", keyPair,
                                                                KeyPairType.RSA, null, null, KSE.BC);
         DialogViewer.run(dialog);
     }

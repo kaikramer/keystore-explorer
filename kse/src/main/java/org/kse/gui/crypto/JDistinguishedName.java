@@ -22,7 +22,7 @@ package org.kse.gui.crypto;
 import java.awt.Container;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -35,6 +35,7 @@ import org.kse.crypto.x509.KseX500NameStyle;
 import org.kse.gui.CursorUtil;
 
 import net.miginfocom.swing.MigLayout;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Component to view or edit a distinguished name.
@@ -69,7 +70,7 @@ public class JDistinguishedName extends JPanel {
         jtfDistinguishedName = new JTextField(columns);
         jtfDistinguishedName.setEditable(false);
 
-        ImageIcon viewEditIcon = new ImageIcon(getClass().getResource("images/view_edit_dn.png"));
+        Icon viewEditIcon = new KseIcon(getClass().getResource("images/view_edit_dn.png"));
         jbViewEditDistinguishedName = new JButton(viewEditIcon);
 
         if (editable) {
@@ -96,7 +97,7 @@ public class JDistinguishedName extends JPanel {
             });
         }
 
-        ImageIcon clearIcon = new ImageIcon(getClass().getResource("images/clear_dn.png"));
+        Icon clearIcon = new KseIcon(getClass().getResource("images/clear_dn.png"));
         jbClearDistinguishedName = new JButton(clearIcon);
         jbClearDistinguishedName.setToolTipText(res.getString("JDistinguishedName.jbClearDistinguishedName.tooltip"));
         jbClearDistinguishedName.addActionListener(evt -> {

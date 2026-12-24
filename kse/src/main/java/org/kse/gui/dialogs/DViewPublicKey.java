@@ -399,7 +399,7 @@ public class DViewPublicKey extends JEscDialog {
         KeyPairGenerator keyGen = KeyPairGenerator.getInstance("RSA", KSE.BC);
         KeyPair keyPair = keyGen.genKeyPair();
 
-        DViewPublicKey dialog = new DViewPublicKey(new javax.swing.JFrame(), "Title", "public", keyPair.getPublic());
+        DViewPublicKey dialog = new DViewPublicKey(new JFrame(), "Title", "public", keyPair.getPublic());
         DialogViewer.run(dialog);
     }
 }

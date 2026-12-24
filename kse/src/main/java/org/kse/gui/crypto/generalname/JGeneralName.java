@@ -22,7 +22,7 @@ package org.kse.gui.crypto.generalname;
 import java.awt.Container;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -34,6 +34,7 @@ import org.kse.crypto.x509.GeneralNameUtil;
 import org.kse.gui.CursorUtil;
 
 import net.miginfocom.swing.MigLayout;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Component to edit a general name.
@@ -64,7 +65,7 @@ public class JGeneralName extends JPanel {
         jtfGeneralName = new JTextField(40);
         jtfGeneralName.setEditable(false);
 
-        ImageIcon editIcon = new ImageIcon(getClass().getResource("images/edit_general_nm.png"));
+        Icon editIcon = new KseIcon(getClass().getResource("images/edit_general_nm.png"));
         jbEditGeneralName = new JButton(editIcon);
         jbEditGeneralName.setToolTipText(res.getString("JGeneralName.jbEditGeneralName.tooltip"));
         jbEditGeneralName.addActionListener(evt -> {
@@ -76,7 +77,7 @@ public class JGeneralName extends JPanel {
             }
         });
 
-        ImageIcon clearIcon = new ImageIcon(getClass().getResource("images/clear_general_nm.png"));
+        Icon clearIcon = new KseIcon(getClass().getResource("images/clear_general_nm.png"));
         jbClearGeneralName = new JButton(clearIcon);
         jbClearGeneralName.setToolTipText(res.getString("JGeneralName.jbClearGeneralName.tooltip"));
         jbClearGeneralName.addActionListener(evt -> {

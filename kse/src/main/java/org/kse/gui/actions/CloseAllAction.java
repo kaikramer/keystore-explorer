@@ -21,11 +21,10 @@ package org.kse.gui.actions;
 
 import java.awt.Toolkit;
 import java.awt.event.InputEvent;
-
-import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
 import org.kse.gui.KseFrame;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 
 /**
@@ -48,7 +47,7 @@ public class CloseAllAction extends CloseAction {
         putValue(NAME, res.getString("CloseAllAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("CloseAllAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/closeall.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/closeall.png"))));
     }
 
     /**

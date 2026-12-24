@@ -49,9 +49,8 @@ import java.util.ResourceBundle;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.TimeUnit;
-
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JProgressBar;
 import javax.swing.JScrollPane;
@@ -91,6 +90,7 @@ import org.kse.gui.dialogs.extensions.DViewExtensions;
 import org.kse.gui.error.DError;
 import org.kse.gui.preferences.PreferencesManager;
 import org.kse.gui.preferences.data.KsePreferences;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.DialogViewer;
 import org.kse.utilities.StringUtils;
 import org.kse.utilities.asn1.Asn1Exception;
@@ -256,7 +256,7 @@ public class DViewCertificate extends JResizableDialog {
 
         jbViewPublicKeyDetails = new JButton();
         jbViewPublicKeyDetails.setToolTipText(res.getString("DViewCertificate.jbViewPublicKeyDetails.tooltip"));
-        jbViewPublicKeyDetails.setIcon(new ImageIcon(
+        jbViewPublicKeyDetails.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/viewpubkey.png"))));
 
         jlSignatureAlgorithm = new JLabel(res.getString("DViewCertificate.jlSignatureAlgorithm.text"));
@@ -848,7 +848,7 @@ public class DViewCertificate extends JResizableDialog {
 
         X509Certificate[] certs = new X509Certificate[] { eeCert, caCert };
 
-        DViewCertificate dialog = new DViewCertificate(new javax.swing.JFrame(), "Title", certs, new KseFrame(),
+        DViewCertificate dialog = new DViewCertificate(new JFrame(), "Title", certs, new KseFrame(),
                                                        IMPORT_EXPORT);
         DialogViewer.run(dialog);
     }

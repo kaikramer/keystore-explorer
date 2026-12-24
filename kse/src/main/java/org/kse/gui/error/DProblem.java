@@ -29,7 +29,7 @@ import java.text.MessageFormat;
 import java.util.ResourceBundle;
 import java.util.StringTokenizer;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -43,6 +43,7 @@ import org.kse.gui.PlatformUtil;
 import org.kse.gui.components.JEscDialog;
 
 import net.miginfocom.swing.MigLayout;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Displays a problem and its possible causes.
@@ -87,7 +88,7 @@ public class DProblem extends JEscDialog {
                                                      new CompoundBorder(new MatteBorder(0, 0, 1, 0, Color.GRAY),
                                                                         new EmptyBorder(10, 10, 10, 10))));
 
-        ImageIcon icon = new ImageIcon(getClass().getResource("images/problem.png"));
+        Icon icon = new KseIcon(getClass().getResource("images/problem.png"));
 
         jlProblemHeader = new JLabel(formatProblem());
         jlProblemHeader.setIconTextGap(15);

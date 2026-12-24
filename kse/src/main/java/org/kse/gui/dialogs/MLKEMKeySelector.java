@@ -29,7 +29,7 @@ import javax.swing.ButtonGroup;
 import org.kse.crypto.keypair.KeyPairType;
 
 /**
- * UI elements used by {@link  org.kse.gui.dialogs.DGenerateKeyPair}
+ * UI elements used by {@link  DGenerateKeyPair}
  * to generate ML-KEM key pairs
  * <p>
  * Holds a radio button and combo box for picking an ML-KEM {@link KeyPairType},

@@ -28,7 +28,6 @@ import java.text.MessageFormat;
 import java.util.List;
 
 import javax.crypto.SecretKey;
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
@@ -39,6 +38,7 @@ import org.kse.crypto.secretkey.SecretKeyType;
 import org.kse.gui.KseFrame;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.AliasUtil;
 import org.kse.utilities.buffer.Buffer;
 import org.kse.utilities.buffer.BufferEntry;
@@ -70,7 +70,7 @@ public class PasteAction extends KeyStoreExplorerAction implements HistoryAction
         putValue(NAME, res.getString("PasteAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("PasteAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/paste.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/paste.png"))));
     }
 
     @Override
