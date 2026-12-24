@@ -46,8 +46,6 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.Set;
-
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -77,6 +75,7 @@ import org.kse.gui.table.ToolTipTable;
 
 import com.formdev.flatlaf.util.SystemFileChooser;
 import net.miginfocom.swing.MigLayout;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Component to show the list of certificates revoked
@@ -122,17 +121,17 @@ public class JRevokedCerts extends JPanel {
     private void initComponents() {
 
         jbRevCertFile = new JButton(
-                new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/revoked1.png"))));
+                new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/revoked1.png"))));
         jbRevCertFile.setToolTipText(res.getString("JRevokedCerts.jbRevCertFile.tooltip"));
         jbRevCertFile.setMnemonic(res.getString("JRevokedCerts.jbRevCertFile.mnemonic").charAt(0));
 
         jbRevKeyStore = new JButton(
-                new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/revoked2.png"))));
+                new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/revoked2.png"))));
         jbRevKeyStore.setToolTipText(res.getString("JRevokedCerts.jbRevKeyStore.tooltip"));
         jbRevKeyStore.setMnemonic(res.getString("JRevokedCerts.jbRevKeyStore.mnemonic").charAt(0));
 
         jbRevLoadCrl = new JButton(
-                new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/revoked3.png"))));
+                new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/revoked3.png"))));
         jbRevLoadCrl.setToolTipText(res.getString("JRevokedCerts.jbRevLoadCrl.tooltip"));
         jbRevLoadCrl.setMnemonic(res.getString("JRevokedCerts.jbRevLoadCrl.mnemonic").charAt(0));
 

@@ -23,7 +23,7 @@ import java.awt.Container;
 import java.security.PublicKey;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
@@ -35,6 +35,7 @@ import org.kse.crypto.digest.PublicKeyFingerprintAlgorithm;
 import org.kse.crypto.digest.PublicKeyFingerprintUtil;
 import org.kse.gui.CursorUtil;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.io.HexUtil;
 
 import net.miginfocom.swing.MigLayout;
@@ -73,7 +74,7 @@ public class JPublicKeyFingerprint extends JPanel {
         jtfPublicKeyFingerprint.setToolTipText(
                 res.getString("JPublicKeyFingerprint.jtfPublicKeyFingerprint.tooltip"));
 
-        ImageIcon viewIcon = new ImageIcon(getClass().getResource("images/view_cert_fingerprint.png"));
+        Icon viewIcon = new KseIcon(getClass().getResource("images/view_cert_fingerprint.png"));
         jbViewPublicKeyFingerprint = new JButton(viewIcon);
 
         jbViewPublicKeyFingerprint.setToolTipText(

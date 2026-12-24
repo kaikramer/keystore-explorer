@@ -22,8 +22,6 @@ package org.kse.gui.actions;
 import java.awt.Toolkit;
 import java.awt.event.InputEvent;
 import java.text.MessageFormat;
-
-import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
 import org.kse.gui.KseFrame;
@@ -31,6 +29,7 @@ import org.kse.gui.dialogs.DExamineSsl;
 import org.kse.gui.dialogs.DExaminingSsl;
 import org.kse.gui.dialogs.DViewCertificate;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.ssl.SslConnectionInfos;
 
@@ -54,7 +53,7 @@ public class ExamineSslAction extends KeyStoreExplorerAction {
         putValue(LONG_DESCRIPTION, res.getString("ExamineSslAction.statusbar"));
         putValue(NAME, res.getString("ExamineSslAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("ExamineSslAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/examinessl.png"))));
     }
 

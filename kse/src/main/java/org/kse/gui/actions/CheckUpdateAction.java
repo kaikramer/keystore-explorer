@@ -27,8 +27,6 @@ import java.net.URISyntaxException;
 import java.text.MessageFormat;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
@@ -36,6 +34,7 @@ import org.kse.KSE;
 import org.kse.gui.KseFrame;
 import org.kse.gui.dialogs.DCheckUpdate;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.net.URLs;
 import org.kse.version.Version;
 import org.kse.version.VersionCheck;
@@ -59,7 +58,7 @@ public class CheckUpdateAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("CheckUpdateAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("CheckUpdateAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/update.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/update.png"))));
     }
 
     /**

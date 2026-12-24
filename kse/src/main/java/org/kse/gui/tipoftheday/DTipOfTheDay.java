@@ -34,7 +34,6 @@ import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 
 import javax.swing.AbstractAction;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
@@ -55,6 +54,7 @@ import javax.swing.text.html.HTMLEditorKit;
 import org.kse.gui.CursorUtil;
 import org.kse.gui.PlatformUtil;
 import org.kse.gui.components.JEscDialog;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.DialogViewer;
 
 import net.miginfocom.swing.MigLayout;
@@ -107,7 +107,7 @@ public class DTipOfTheDay extends JEscDialog {
         jpTipMargin.setBackground(Color.LIGHT_GRAY);
 
         jlTipMarginBulb = new JLabel(
-                new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/tip.png"))));
+                new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/tip.png"))));
 
         jpTipMargin.add(jlTipMarginBulb);
 
@@ -297,6 +297,6 @@ public class DTipOfTheDay extends JEscDialog {
                 return Collections.enumeration(Collections.singletonList(tipOfTheDay4));
             }
         };
-        DialogViewer.run(new DTipOfTheDay(new javax.swing.JFrame(), true, tips, 0));
+        DialogViewer.run(new DTipOfTheDay(new JFrame(), true, tips, 0));
     }
 }

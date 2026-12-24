@@ -44,6 +44,8 @@ import java.util.ResourceBundle;
 
 import javax.swing.JButton;
 import com.formdev.flatlaf.util.SystemFileChooser;
+
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -350,7 +352,7 @@ public class DViewPem extends JResizableDialog {
         PKCS10CertificationRequest csr = csrBuilder.build(
                 new JcaContentSignerBuilder("SHA256withRSA").setProvider(KSE.BC).build(keyPair.getPrivate()));
 
-        DViewPem dialog = new DViewPem(new javax.swing.JFrame(), "Title", csr);
+        DViewPem dialog = new DViewPem(new JFrame(), "Title", csr);
         DialogViewer.run(dialog);
     }
 }

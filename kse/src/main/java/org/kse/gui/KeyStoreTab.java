@@ -26,13 +26,14 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import org.kse.gui.actions.CloseAction;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 
 /**
@@ -68,13 +69,13 @@ public class KeyStoreTab extends JPanel {
         jbClose = new JButton();
         jbClose.setToolTipText(res.getString("KeyStoreTab.jbClose.tooltip"));
 
-        final ImageIcon icon = new ImageIcon(
+        final Icon icon = new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/tab/close_tab.png")));
 
-        final ImageIcon rollOverIcon = new ImageIcon(
+        final Icon rollOverIcon = new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/tab/close_tab_rollover.png")));
 
-        jbClose.setSize(icon.getImage().getWidth(null), icon.getImage().getHeight(null));
+        jbClose.setSize(icon.getIconWidth(), icon.getIconHeight());
         jbClose.setIcon(icon);
 
         // Do our own roll-over using mouse and action event handlers

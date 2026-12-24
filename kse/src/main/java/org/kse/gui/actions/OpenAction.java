@@ -26,7 +26,6 @@ import java.nio.file.NoSuchFileException;
 import java.text.MessageFormat;
 import java.util.HashMap;
 
-import javax.swing.ImageIcon;
 import com.formdev.flatlaf.util.SystemFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
@@ -48,6 +47,7 @@ import org.kse.gui.error.Problem;
 import org.kse.gui.password.DGetPassword;
 import org.kse.gui.passwordmanager.Password;
 import org.kse.gui.passwordmanager.PasswordManager;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 
@@ -74,7 +74,7 @@ public class OpenAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("OpenAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("OpenAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/open.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/open.png"))));
     }
 
     /**

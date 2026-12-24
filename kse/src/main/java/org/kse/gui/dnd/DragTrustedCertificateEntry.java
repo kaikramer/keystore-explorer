@@ -22,10 +22,11 @@ package org.kse.gui.dnd;
 import java.awt.Toolkit;
 import java.security.cert.Certificate;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 
 import org.kse.crypto.CryptoException;
 import org.kse.crypto.x509.X509CertUtil;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Encapsulates a draggable trusted certificate entry.
@@ -37,7 +38,7 @@ public class DragTrustedCertificateEntry extends DragEntry {
 
     private byte[] contentBytes;
     private String contentStr;
-    private ImageIcon image;
+    private Icon image;
 
     /**
      * Construct DragTrustedCertificateEntry.
@@ -56,7 +57,7 @@ public class DragTrustedCertificateEntry extends DragEntry {
         contentBytes = contentStr.getBytes();
 
         // Get drag image
-        image = new ImageIcon(
+        image = new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/drag_trustcert.png")));
     }
 
@@ -66,7 +67,7 @@ public class DragTrustedCertificateEntry extends DragEntry {
      * @return Entry image
      */
     @Override
-    public ImageIcon getImage() {
+    public Icon getImage() {
         return image;
     }
 

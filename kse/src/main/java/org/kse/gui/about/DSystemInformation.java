@@ -105,7 +105,7 @@ public class DSystemInformation extends JEscDialog {
     }
 
     private void initComponents() {
-        Properties sysProps = java.lang.System.getProperties();
+        Properties sysProps = System.getProperties();
         Runtime runtime = Runtime.getRuntime();
 
         jlHostname = new JLabel(res.getString("DSystemInformation.jlHostname.text"));

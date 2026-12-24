@@ -19,9 +19,11 @@
  */
 package org.kse.gui;
 
+import org.kse.gui.util.KseIcon;
+
 import java.awt.Component;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -69,7 +71,7 @@ public class KeyStoreTableHeadRend extends DefaultTableCellRenderer {
             // The entry type header contains an icon (entry type)
             if (col == 0) {
                 header.setText("");
-                ImageIcon icon = new ImageIcon(getClass().getResource("images/table/type_heading.png"));
+                Icon icon = new KseIcon(getClass().getResource("images/table/type_heading.png"));
                 header.setIcon(icon);
                 header.setHorizontalAlignment(CENTER);
                 header.setVerticalAlignment(CENTER);
@@ -77,7 +79,7 @@ public class KeyStoreTableHeadRend extends DefaultTableCellRenderer {
             // As does the lock status
             else if (col == 1) {
                 header.setText("");
-                ImageIcon icon = new ImageIcon(getClass().getResource("images/table/lock_status_heading.png"));
+                Icon icon = new KseIcon(getClass().getResource("images/table/lock_status_heading.png"));
                 header.setIcon(icon);
                 header.setHorizontalAlignment(CENTER);
                 header.setVerticalAlignment(CENTER);
@@ -85,7 +87,7 @@ public class KeyStoreTableHeadRend extends DefaultTableCellRenderer {
             // And the expiry status
             else if (col == 2) {
                 header.setText("");
-                ImageIcon icon = new ImageIcon(getClass().getResource("images/table/cert_expiry_status_heading.png"));
+                Icon icon = new KseIcon(getClass().getResource("images/table/cert_expiry_status_heading.png"));
                 header.setIcon(icon);
                 header.setHorizontalAlignment(CENTER);
                 header.setVerticalAlignment(CENTER);

@@ -22,7 +22,7 @@ package org.kse.gui.dialogs;
 import java.awt.Dialog;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JProgressBar;
@@ -31,6 +31,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.UnsupportedLookAndFeelException;
 
 import org.kse.gui.components.JEscDialog;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.DialogViewer;
 
 import net.miginfocom.swing.MigLayout;
@@ -57,7 +58,7 @@ public class DUnlockingPasswords extends JEscDialog {
     }
 
     private void initComponents() {
-        ImageIcon icon = new ImageIcon(getClass().getResource("images/open.png"));
+        Icon icon = new KseIcon(getClass().getResource("images/open.png"));
 
         JLabel jlUnlockingPasswords = new JLabel(res.getString("DUnlockingPasswords.jlUnlockingPasswords.text"));
         jlUnlockingPasswords.setIcon(icon);

@@ -22,14 +22,13 @@ package org.kse.gui.actions;
 import java.awt.Toolkit;
 import java.security.PrivateKey;
 
-import javax.swing.ImageIcon;
-
 import org.kse.crypto.keystore.KseKeyStore;
 import org.kse.gui.KseFrame;
 import org.kse.gui.crypto.privatekey.PrivateKeyUtils;
 import org.kse.gui.dialogs.importexport.DExportPrivateKeyType;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 
@@ -50,7 +49,7 @@ public class ExportKeyPairPrivateKeyAction extends KeyStoreExplorerAction {
         putValue(LONG_DESCRIPTION, res.getString("ExportKeyPairPrivateKeyAction.statusbar"));
         putValue(NAME, res.getString("ExportKeyPairPrivateKeyAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("ExportKeyPairPrivateKeyAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/keypairexportpvk.png"))));
     }
 

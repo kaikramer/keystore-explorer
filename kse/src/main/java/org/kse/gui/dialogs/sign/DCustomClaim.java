@@ -187,7 +187,7 @@ public class DCustomClaim extends JEscDialog {
     }
 
     public static void main(String[] args) throws Exception {
-        DialogViewer.run(new DCustomClaim(new javax.swing.JFrame(), "", ""));
+        DialogViewer.run(new DCustomClaim(new JFrame(), "", ""));
     }
 
 }

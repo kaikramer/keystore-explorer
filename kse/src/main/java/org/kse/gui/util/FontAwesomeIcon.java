@@ -20,12 +20,9 @@
 
 package org.kse.gui.util;
 
-import static java.awt.RenderingHints.KEY_FRACTIONALMETRICS;
-import static java.awt.RenderingHints.KEY_TEXT_ANTIALIASING;
-import static java.awt.RenderingHints.VALUE_FRACTIONALMETRICS_ON;
-import static java.awt.RenderingHints.VALUE_TEXT_ANTIALIAS_ON;
-import static java.awt.image.BufferedImage.TYPE_INT_ARGB;
-
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontFormatException;
@@ -34,9 +31,11 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 
-import javax.swing.Icon;
-import javax.swing.ImageIcon;
-import javax.swing.JLabel;
+import static java.awt.RenderingHints.KEY_FRACTIONALMETRICS;
+import static java.awt.RenderingHints.KEY_TEXT_ANTIALIASING;
+import static java.awt.RenderingHints.VALUE_FRACTIONALMETRICS_ON;
+import static java.awt.RenderingHints.VALUE_TEXT_ANTIALIAS_ON;
+import static java.awt.image.BufferedImage.TYPE_INT_ARGB;
 
 /**
  * Utility class for creating FontAwesome icons and labels.
@@ -53,7 +52,7 @@ public class FontAwesomeIcon {
                 throw new IOException("FontAwesome font file not found: " + FA_FONT_FILE);
             }
 
-            fontAwesomeFont = Font.createFont(java.awt.Font.TRUETYPE_FONT, is);
+            fontAwesomeFont = Font.createFont(Font.TRUETYPE_FONT, is);
         } catch (IOException | FontFormatException e) {
             // TODO Auto-generated catch block
             throw new RuntimeException(e);

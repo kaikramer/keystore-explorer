@@ -29,8 +29,6 @@ import java.security.KeyStoreException;
 import java.security.PublicKey;
 import java.security.cert.X509Certificate;
 import java.text.MessageFormat;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import org.kse.crypto.CryptoException;
@@ -41,6 +39,7 @@ import org.kse.crypto.x509.X509CertUtil;
 import org.kse.gui.KseFrame;
 import org.kse.gui.dialogs.importexport.DExportPublicKey;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 
 import com.nimbusds.jose.util.StandardCharset;
@@ -62,7 +61,7 @@ public class ExportTrustedCertificatePublicKeyAction extends KeyStoreExplorerAct
         putValue(LONG_DESCRIPTION, res.getString("ExportTrustedCertificatePublicKeyAction.statusbar"));
         putValue(NAME, res.getString("ExportTrustedCertificatePublicKeyAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("ExportTrustedCertificatePublicKeyAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/trustcertexportpub.png"))));
     }
 

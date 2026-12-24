@@ -19,10 +19,12 @@
  */
 package org.kse.gui.dialogs;
 
+import org.kse.gui.util.KseIcon;
+
 import java.awt.Component;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JLabel;
 import javax.swing.JTree;
 import javax.swing.tree.DefaultMutableTreeNode;
@@ -58,7 +60,7 @@ public class PropertiesTreeCellRend extends DefaultTreeCellRenderer {
         // Get the correct icon for the node and set any tool tip text
         DefaultMutableTreeNode node = (DefaultMutableTreeNode) value;
 
-        ImageIcon icon = null;
+        Icon icon = null;
 
         if (node.getLevel() == 1) {
             // Second level - keystore main properties and
@@ -67,51 +69,51 @@ public class PropertiesTreeCellRend extends DefaultTreeCellRenderer {
             int index = parent.getIndex(node);
 
             if (index == 0) {
-                icon = new ImageIcon(getClass().getResource("images/file_node.png"));
+                icon = new KseIcon(getClass().getResource("images/file_node.png"));
             } else if (index == 1) {
-                icon = new ImageIcon(getClass().getResource("images/type_node.png"));
+                icon = new KseIcon(getClass().getResource("images/type_node.png"));
             } else if (index == 2) {
-                icon = new ImageIcon(getClass().getResource("images/provider_node.png"));
+                icon = new KseIcon(getClass().getResource("images/provider_node.png"));
             } else if (index == 3) {
-                icon = new ImageIcon(getClass().getResource("images/keys_node.png"));
+                icon = new KseIcon(getClass().getResource("images/keys_node.png"));
             } else if (index == 4) {
-                icon = new ImageIcon(getClass().getResource("images/keypairs_node.png"));
+                icon = new KseIcon(getClass().getResource("images/keypairs_node.png"));
             } else if (index == 5) {
-                icon = new ImageIcon(getClass().getResource("images/trustcerts_node.png"));
+                icon = new KseIcon(getClass().getResource("images/trustcerts_node.png"));
             }
 
         } else if (node.getLevel() == 2) {
             // Third level - entries
-            icon = new ImageIcon(getClass().getResource("images/entry_node.png"));
+            icon = new KseIcon(getClass().getResource("images/entry_node.png"));
 
         } else if (node.getLevel() == 3) {
             // Fourth level - includes private keys, certificates of key pairs, public keys of
             // trusted certificates and keys within key entries of all types
             if (value.toString().equals(res.getString("DProperties.properties.PrivateKey"))) {
-                icon = new ImageIcon(getClass().getResource("images/privatekey_node.png"));
+                icon = new KseIcon(getClass().getResource("images/privatekey_node.png"));
             } else if (value.toString().equals(res.getString("DProperties.properties.Certificates"))) {
-                icon = new ImageIcon(getClass().getResource("images/certificates_node.png"));
+                icon = new KseIcon(getClass().getResource("images/certificates_node.png"));
             } else if (value.toString().equals(res.getString("DProperties.properties.PublicKey"))) {
-                icon = new ImageIcon(getClass().getResource("images/publickey_node.png"));
+                icon = new KseIcon(getClass().getResource("images/publickey_node.png"));
             } else if (value.toString().equals(res.getString("DProperties.properties.SecretKey"))) {
-                icon = new ImageIcon(getClass().getResource("images/secretkey_node.png"));
+                icon = new KseIcon(getClass().getResource("images/secretkey_node.png"));
             } else {
                 // Otherwise use default icon
-                icon = new ImageIcon(getClass().getResource("images/default_node.png"));
+                icon = new KseIcon(getClass().getResource("images/default_node.png"));
             }
 
         } else if (node.getLevel() == 5) {
             // Sixth level - includes public keys of key pair certificates
             if (value.toString().equals(res.getString("DProperties.properties.PublicKey"))) {
-                icon = new ImageIcon(getClass().getResource("images/publickey_node.png"));
+                icon = new KseIcon(getClass().getResource("images/publickey_node.png"));
             } else {
                 // Otherwise use default icon
-                icon = new ImageIcon(getClass().getResource("images/default_node.png"));
+                icon = new KseIcon(getClass().getResource("images/default_node.png"));
             }
 
         } else {
             // Otherwise use default icon
-            icon = new ImageIcon(getClass().getResource("images/default_node.png"));
+            icon = new KseIcon(getClass().getResource("images/default_node.png"));
         }
 
         cell.setIcon(icon);

@@ -27,7 +27,6 @@ import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.text.MessageFormat;
 
-import javax.swing.ImageIcon;
 import com.formdev.flatlaf.util.SystemFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
@@ -41,6 +40,7 @@ import org.kse.gui.FileChooserFactory;
 import org.kse.gui.KseFrame;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 
@@ -65,7 +65,7 @@ public class SaveAsAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("SaveAsAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("SaveAsAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/saveas.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/saveas.png"))));
     }
 
     /**

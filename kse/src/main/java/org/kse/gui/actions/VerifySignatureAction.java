@@ -31,8 +31,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Enumeration;
 import java.util.List;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
@@ -53,6 +51,7 @@ import org.kse.gui.dialogs.DViewSignature;
 import org.kse.gui.error.DError;
 
 import com.formdev.flatlaf.util.SystemFileChooser;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Action to verify a PKCS #7 / CMS digital signature.
@@ -72,7 +71,7 @@ public class VerifySignatureAction extends AuthorityCertificatesVerifyAction {
         putValue(LONG_DESCRIPTION, res.getString("VerifySignatureAction.statusbar"));
         putValue(NAME, res.getString("VerifySignatureAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("VerifySignatureAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/verifysignature.png"))));
     }
 

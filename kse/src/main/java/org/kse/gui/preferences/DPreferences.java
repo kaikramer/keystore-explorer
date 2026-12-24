@@ -55,6 +55,7 @@ import org.kse.gui.KeyStoreTableColumns;
 import org.kse.gui.PlatformUtil;
 import org.kse.gui.components.JEscDialog;
 import org.kse.gui.password.PasswordQualityConfig;
+import org.kse.gui.passwordmanager.KeyDerivationAlgorithm;
 import org.kse.gui.preferences.data.KsePreferences;
 import org.kse.gui.preferences.data.PasswordGeneratorSettings;
 import org.kse.gui.preferences.data.PasswordManagerSettings;
@@ -323,7 +324,7 @@ public class DPreferences extends JEscDialog {
     public PasswordManagerSettings getPasswordManagerSettings() {
         PasswordManagerSettings passwordManagerSettings = new PasswordManagerSettings();
         passwordManagerSettings.setKeyDerivationAlgorithm(
-                (org.kse.gui.passwordmanager.KeyDerivationAlgorithm) panelPasswords.getJcbKeyDerivationAlgorithm()
+                (KeyDerivationAlgorithm) panelPasswords.getJcbKeyDerivationAlgorithm()
                                                                                   .getSelectedItem());
         passwordManagerSettings.setIterations(
                 ((Number) panelPasswords.getJsKeyDerivationIterations().getValue()).intValue());

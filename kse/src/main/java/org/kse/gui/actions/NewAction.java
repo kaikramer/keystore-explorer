@@ -21,8 +21,6 @@ package org.kse.gui.actions;
 
 import java.awt.Toolkit;
 import java.text.MessageFormat;
-
-import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
 import org.kse.crypto.keystore.KeyStoreType;
@@ -31,6 +29,7 @@ import org.kse.crypto.keystore.KseKeyStore;
 import org.kse.gui.KseFrame;
 import org.kse.gui.dialogs.DNewKeyStoreType;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 
 /**
@@ -54,7 +53,7 @@ public class NewAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("NewAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("NewAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/new.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/new.png"))));
     }
 
     /**

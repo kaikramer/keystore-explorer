@@ -22,8 +22,6 @@ package org.kse.gui.actions;
 import java.awt.Toolkit;
 import java.awt.event.InputEvent;
 import java.security.Provider;
-
-import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
 import org.kse.crypto.CryptoException;
@@ -32,6 +30,7 @@ import org.kse.crypto.keystore.KseKeyStore;
 import org.kse.gui.KseFrame;
 import org.kse.gui.dialogs.DOpenPkcs11KeyStore;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 
 /**
@@ -55,7 +54,7 @@ public class OpenPkcs11Action extends OpenAction {
         putValue(LONG_DESCRIPTION, res.getString("OpenPkcs11Action.statusbar"));
         putValue(NAME, res.getString("OpenPkcs11Action.text"));
         putValue(SHORT_DESCRIPTION, res.getString("OpenPkcs11Action.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/openpkcs11.png"))));
     }
 

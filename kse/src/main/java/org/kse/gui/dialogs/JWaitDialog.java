@@ -27,7 +27,6 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
 import javax.swing.AbstractAction;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
@@ -39,6 +38,7 @@ import javax.swing.SwingConstants;
 import org.kse.gui.components.JEscDialog;
 
 import net.miginfocom.swing.MigLayout;
+import org.kse.gui.util.KseIcon;
 
 /**
  * A dialog class to use for operations that display a progress bar.
@@ -73,7 +73,7 @@ public class JWaitDialog extends JEscDialog {
     private void initComponents() {
         jlMessage = new JLabel(message);
         if (icon != null) {
-            jlMessage.setIcon(new ImageIcon(getClass().getResource(icon)));
+            jlMessage.setIcon(new KseIcon(getClass().getResource(icon)));
             jlMessage.setHorizontalTextPosition(SwingConstants.LEADING);
             jlMessage.setIconTextGap(15);
         }

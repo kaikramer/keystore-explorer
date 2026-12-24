@@ -30,8 +30,6 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -42,6 +40,7 @@ import javax.swing.ScrollPaneConstants;
 import org.kse.gui.CursorUtil;
 import org.kse.gui.PlatformUtil;
 import org.kse.gui.table.LoadableTableModel;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.os.OperatingSystem;
 
 import net.miginfocom.swing.MigLayout;
@@ -78,7 +77,7 @@ public abstract class JAddEditRemovePanel<C extends Collection<E>, E> extends JP
 
     private void initComponents() {
         jbAdd = new JButton(
-                new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource(getAddResource()))));
+                new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource(getAddResource()))));
         jbAdd.setMargin(new Insets(2, 2, 2, 2));
         jbAdd.setToolTipText(getBundleString("jbAdd.tooltip"));
         jbAdd.setMnemonic(getBundleString("jbAdd.mnemonic").charAt(0));
@@ -93,7 +92,7 @@ public abstract class JAddEditRemovePanel<C extends Collection<E>, E> extends JP
         });
 
         jbEdit = new JButton(
-                new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource(getEditResource()))));
+                new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource(getEditResource()))));
         jbEdit.setMargin(new Insets(2, 2, 2, 2));
         jbEdit.setToolTipText(getBundleString("jbEdit.tooltip"));
         jbEdit.setMnemonic(getBundleString("jbEdit.mnemonic").charAt(0));
@@ -110,7 +109,7 @@ public abstract class JAddEditRemovePanel<C extends Collection<E>, E> extends JP
         });
 
         jbRemove = new JButton(
-                new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource(getRemoveResource()))));
+                new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource(getRemoveResource()))));
         jbRemove.setMargin(new Insets(2, 2, 2, 2));
         jbRemove.setToolTipText(getBundleString("jbRemove.tooltip"));
         jbRemove.setMnemonic(getBundleString("jbRemove.mnemonic").charAt(0));

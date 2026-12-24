@@ -22,8 +22,6 @@ package org.kse.gui.actions;
 import java.awt.Toolkit;
 import java.awt.event.InputEvent;
 import java.io.File;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
@@ -36,6 +34,7 @@ import org.kse.gui.dialogs.DNewKeyStoreType;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
 import org.kse.gui.passwordmanager.PasswordAndDecision;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 
 /**
@@ -59,7 +58,7 @@ public class OpenCaCertificatesAction extends OpenAction {
         putValue(LONG_DESCRIPTION, res.getString("OpenCaCertificatesAction.statusbar"));
         putValue(NAME, res.getString("OpenCaCertificatesAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("OpenCaCertificatesAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/opencacerts.png"))));
     }
 

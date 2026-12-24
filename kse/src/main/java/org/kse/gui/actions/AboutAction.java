@@ -23,12 +23,10 @@ import java.awt.Toolkit;
 import java.net.URL;
 import java.text.MessageFormat;
 
-import javax.swing.ImageIcon;
-
 import org.kse.KSE;
 import org.kse.gui.KseFrame;
-import org.kse.gui.LnfUtil;
 import org.kse.gui.about.DAbout;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Action to show KeyStore Explorer about dialog.
@@ -48,7 +46,7 @@ public class AboutAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("AboutAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("AboutAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/about.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/about.png"))));
     }
 
     /**

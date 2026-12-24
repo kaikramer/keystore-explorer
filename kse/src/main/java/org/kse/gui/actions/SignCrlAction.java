@@ -38,8 +38,6 @@ import java.security.cert.X509CRL;
 import java.security.cert.X509Certificate;
 import java.util.Date;
 import java.util.Map;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import org.bouncycastle.asn1.x509.CRLNumber;
@@ -63,6 +61,7 @@ import org.kse.gui.dialogs.sign.DSignCrl;
 import org.kse.gui.dialogs.sign.RevokedEntry;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 
@@ -84,7 +83,7 @@ public class SignCrlAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("SignCrlAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("SignCrlAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/signcrl.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/signcrl.png"))));
     }
 
     @Override

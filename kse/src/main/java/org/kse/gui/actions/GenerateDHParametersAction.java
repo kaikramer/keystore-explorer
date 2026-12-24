@@ -23,8 +23,6 @@ package org.kse.gui.actions;
 import java.awt.Toolkit;
 import java.awt.event.InputEvent;
 import java.util.ResourceBundle;
-
-import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
 import org.kse.gui.KseFrame;
@@ -32,6 +30,7 @@ import org.kse.gui.dialogs.DGenerateDHParameters;
 import org.kse.gui.dialogs.DGeneratingDHParameters;
 import org.kse.gui.dialogs.DViewDHParameters;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.HistoryAction;
 
 /**
@@ -62,7 +61,7 @@ public class GenerateDHParametersAction extends KeyStoreExplorerAction implement
         putValue(NAME, res.getString("GenerateDHParametersAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("GenerateDHParametersAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/gendh.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/gendh.png"))));
 
     }
 

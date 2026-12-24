@@ -26,8 +26,6 @@ import java.security.Provider;
 import java.security.cert.X509Certificate;
 import java.text.MessageFormat;
 import java.util.List;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import org.kse.KSE;
@@ -43,6 +41,7 @@ import org.kse.gui.dialogs.sign.DSignJarSigning;
 import org.kse.gui.error.DError;
 import org.kse.gui.error.DErrorCollection;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 
@@ -64,7 +63,7 @@ public class SignJarAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("SignJarAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("SignJarAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/signjar.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/signjar.png"))));
     }
 
     /**

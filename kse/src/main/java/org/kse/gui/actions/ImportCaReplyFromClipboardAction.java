@@ -27,8 +27,6 @@ import java.security.Key;
 import java.security.cert.X509Certificate;
 import java.text.MessageFormat;
 import java.util.ArrayList;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import org.kse.crypto.keystore.KeyStoreType;
@@ -40,6 +38,7 @@ import org.kse.gui.error.DError;
 import org.kse.gui.error.DProblem;
 import org.kse.gui.error.Problem;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.HistoryAction;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
@@ -61,7 +60,7 @@ public class ImportCaReplyFromClipboardAction extends AuthorityCertificatesActio
         putValue(LONG_DESCRIPTION, res.getString("ImportCaReplyFromClipboardAction.statusbar"));
         putValue(NAME, res.getString("ImportCaReplyFromClipboardAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("ImportCaReplyFromClipboardAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/importcareplyclipboard.png"))));
     }
 

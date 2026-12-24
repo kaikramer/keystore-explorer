@@ -36,7 +36,6 @@ import java.util.ResourceBundle;
 import java.util.UUID;
 
 import javax.swing.AbstractAction;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
@@ -53,6 +52,7 @@ import org.kse.crypto.keypair.KeyPairUtil;
 import org.kse.gui.PlatformUtil;
 import org.kse.gui.components.JEscDialog;
 import org.kse.gui.datetime.JDateTime;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.DialogViewer;
 
 import com.nimbusds.jose.JWSAlgorithm;
@@ -122,7 +122,7 @@ public class DSignJwt extends JEscDialog {
         jtfId.setToolTipText(res.getString("DSignJwt.jtfId.tooltip"));
 
         jbGenId = new JButton();
-        jbGenId.setIcon(new ImageIcon(getClass().getResource("images/genid.png")));
+        jbGenId.setIcon(new KseIcon(getClass().getResource("images/genid.png")));
         jbGenId.setToolTipText(res.getString("DSignJwt.jbGenId.tooltip"));
 
         jlIssuer = new JLabel(res.getString("DSignJwt.jlIssuer.text"));
@@ -404,6 +404,6 @@ public class DSignJwt extends JEscDialog {
 
     public static void main(String[] args) throws Exception {
         KeyPair keyPair = KeyPairUtil.generateKeyPair(KeyPairType.RSA, 1024, KSE.BC);
-        DialogViewer.run(new DSignJwt(new javax.swing.JFrame(), KeyPairType.RSA, keyPair.getPublic()));
+        DialogViewer.run(new DSignJwt(new JFrame(), KeyPairType.RSA, keyPair.getPublic()));
     }
 }

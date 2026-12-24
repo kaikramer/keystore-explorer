@@ -28,7 +28,7 @@ import java.text.MessageFormat;
 import java.util.ResourceBundle;
 import java.util.StringTokenizer;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -40,6 +40,7 @@ import org.kse.gui.PlatformUtil;
 import org.kse.gui.components.JEscDialog;
 
 import net.miginfocom.swing.MigLayout;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Displays an error message with the option to display the stack trace.
@@ -131,7 +132,7 @@ public class DError extends JEscDialog {
 
     private void initComponents() {
         jlError = new JLabel(formatError());
-        ImageIcon icon = new ImageIcon(getClass().getResource("images/error.png"));
+        Icon icon = new KseIcon(getClass().getResource("images/error.png"));
         jlError.setIcon(icon);
         jlError.setHorizontalTextPosition(SwingConstants.TRAILING);
         jlError.setIconTextGap(15);

@@ -213,6 +213,6 @@ public class DGetPassword extends JEscDialog {
 
     // for quick testing
     public static void main(String[] args) throws Exception {
-        DialogViewer.run(new DGetPassword(new javax.swing.JFrame(), "Enter Password", true));
+        DialogViewer.run(new DGetPassword(new JFrame(), "Enter Password", true));
     }
 }

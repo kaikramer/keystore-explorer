@@ -19,9 +19,11 @@
  */
 package org.kse.gui.dialogs.extensions;
 
+import org.kse.gui.util.KseIcon;
+
 import java.awt.Component;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -67,7 +69,7 @@ public class ExtensionsTableHeadRend extends DefaultTableCellRenderer {
             // The Critical header contains an icon
             if (col == 0) {
                 header.setText("");
-                ImageIcon icon = new ImageIcon(getClass().getResource("images/table/critical_heading.png"));
+                Icon icon = new KseIcon(getClass().getResource("images/table/critical_heading.png"));
                 header.setIcon(icon);
                 header.setHorizontalAlignment(CENTER);
                 header.setVerticalAlignment(CENTER);

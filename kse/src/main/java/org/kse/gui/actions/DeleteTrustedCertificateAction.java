@@ -22,14 +22,13 @@ package org.kse.gui.actions;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.text.MessageFormat;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
 import org.kse.crypto.keystore.KseKeyStore;
 import org.kse.gui.KseFrame;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.HistoryAction;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
@@ -54,7 +53,7 @@ public class DeleteTrustedCertificateAction extends KeyStoreExplorerAction imple
         putValue(NAME, res.getString("DeleteTrustedCertificateAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("DeleteTrustedCertificateAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/delete.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/delete.png"))));
     }
 
     @Override
