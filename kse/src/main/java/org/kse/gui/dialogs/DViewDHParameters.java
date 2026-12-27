@@ -252,11 +252,11 @@ public class DViewDHParameters extends JEscDialog {
         DialogViewer.prepare();
         keySize = 512;
 
-        DGeneratingDHParameters testDH = new DGeneratingDHParameters(new javax.swing.JFrame(), keySize);
+        DGeneratingDHParameters testDH = new DGeneratingDHParameters(new JFrame(), keySize);
         testDH.startDHParametersGeneration();
         testDH.setVisible(true);
 
-        DViewDHParameters dialog = new DViewDHParameters(new javax.swing.JFrame(), "Title", testDH.getDHParameters());
+        DViewDHParameters dialog = new DViewDHParameters(new JFrame(), "Title", testDH.getDHParameters());
         DialogViewer.run(dialog);
     }
 

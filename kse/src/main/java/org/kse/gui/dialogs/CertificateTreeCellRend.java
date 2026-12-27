@@ -22,7 +22,7 @@ package org.kse.gui.dialogs;
 import java.awt.Component;
 import java.security.cert.X509Certificate;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JLabel;
 import javax.swing.JTree;
 import javax.swing.tree.DefaultMutableTreeNode;
@@ -30,6 +30,7 @@ import javax.swing.tree.DefaultTreeCellRenderer;
 
 import org.kse.crypto.x509.X500NameUtils;
 import org.kse.crypto.x509.X509CertUtil;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Custom cell renderer for the cells of the DViewCertificate tree.
@@ -64,7 +65,7 @@ public class CertificateTreeCellRend extends DefaultTreeCellRenderer {
 
             cell.setText(X509CertUtil.getShortName(cert));
 
-            ImageIcon icon = new ImageIcon(getClass().getResource("images/certificate_node.png"));
+            Icon icon = new KseIcon(getClass().getResource("images/certificate_node.png"));
             cell.setIcon(icon);
 
             cell.setToolTipText(X500NameUtils.x500PrincipalToX500Name(cert.getSubjectX500Principal()).toString());

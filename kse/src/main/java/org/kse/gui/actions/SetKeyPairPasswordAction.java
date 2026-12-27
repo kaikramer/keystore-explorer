@@ -26,8 +26,6 @@ import java.security.GeneralSecurityException;
 import java.security.Key;
 import java.security.cert.Certificate;
 import java.text.MessageFormat;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import org.kse.crypto.keystore.KseKeyStore;
@@ -39,6 +37,7 @@ import org.kse.gui.error.Problem;
 import org.kse.gui.password.DChangePassword;
 import org.kse.gui.passwordmanager.Password;
 import org.kse.gui.passwordmanager.PasswordManager;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.HistoryAction;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
@@ -61,7 +60,7 @@ public class SetKeyPairPasswordAction extends KeyStoreExplorerAction implements 
         putValue(NAME, res.getString("SetKeyPairPasswordAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("SetKeyPairPasswordAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/setpass.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/setpass.png"))));
     }
 
     @Override

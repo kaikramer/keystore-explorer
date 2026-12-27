@@ -25,8 +25,6 @@ import java.security.PrivateKey;
 import java.security.cert.Certificate;
 import java.util.ArrayList;
 import java.util.List;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
@@ -35,6 +33,7 @@ import org.kse.crypto.keystore.KseKeyStore;
 import org.kse.gui.KseFrame;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.buffer.Buffer;
 import org.kse.utilities.buffer.BufferEntry;
 import org.kse.utilities.buffer.KeyBufferEntry;
@@ -62,7 +61,7 @@ public class CopyAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("CopyAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("CopyAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/copy.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/copy.png"))));
     }
 
     /**

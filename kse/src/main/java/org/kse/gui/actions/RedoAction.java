@@ -21,12 +21,11 @@ package org.kse.gui.actions;
 
 import java.awt.Toolkit;
 import java.text.MessageFormat;
-
-import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
 import org.kse.gui.KseFrame;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 
@@ -53,7 +52,7 @@ public class RedoAction extends KeyStoreExplorerAction {
         putValue(NAME, defaultName);
         putValue(SHORT_DESCRIPTION, res.getString("RedoAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/redo.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/redo.png"))));
     }
 
     /**

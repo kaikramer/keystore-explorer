@@ -29,6 +29,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.ScrollPaneConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.TableColumn;
@@ -82,7 +83,7 @@ public class TableUtil {
     public static void main(String[] args) {
         ResourceBundle res = ResourceBundle.getBundle("org/kse/gui/resources");
 
-        javax.swing.SwingUtilities.invokeLater(() -> {
+        SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("KseTable");
             frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 

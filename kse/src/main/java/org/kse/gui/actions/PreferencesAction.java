@@ -23,8 +23,6 @@ import static org.kse.utilities.net.ProxySettingsUpdater.updateSettings;
 
 import java.awt.Toolkit;
 import java.io.File;
-
-import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
@@ -39,6 +37,7 @@ import org.kse.gui.preferences.PreferencesManager;
 
 import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.extras.FlatAnimatedLafChange;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.rng.RNG;
 
 /**
@@ -61,7 +60,7 @@ public class PreferencesAction extends ExitAction {
         putValue(LONG_DESCRIPTION, res.getString("PreferencesAction.statusbar"));
         putValue(NAME, res.getString("PreferencesAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("PreferencesAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/preferences.png"))));
     }
 

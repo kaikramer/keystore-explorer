@@ -500,7 +500,7 @@ public class DExportCertificates extends JEscDialog {
 
     // for quick testing
     public static void main(String[] args) throws Exception {
-        DExportCertificates dialog = new DExportCertificates(new javax.swing.JFrame(), "alias (test)", true);
+        DExportCertificates dialog = new DExportCertificates(new JFrame(), "alias (test)", true);
         DialogViewer.run(dialog);
     }
 }

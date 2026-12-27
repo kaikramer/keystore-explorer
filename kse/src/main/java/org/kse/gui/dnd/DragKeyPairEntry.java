@@ -27,7 +27,7 @@ import java.security.PrivateKey;
 import java.security.cert.Certificate;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 
 import org.kse.crypto.CryptoException;
 import org.kse.crypto.keystore.KeyStoreType;
@@ -37,6 +37,7 @@ import org.kse.crypto.privatekey.Pkcs8PbeType;
 import org.kse.crypto.privatekey.Pkcs8Util;
 import org.kse.crypto.x509.X509CertUtil;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Encapsulates a draggable key pair entry. Product of drag is:
@@ -53,7 +54,7 @@ public class DragKeyPairEntry extends DragEntry {
 
     private byte[] contentBytes;
     private String contentStr;
-    private ImageIcon image;
+    private Icon image;
 
     /**
      * Construct DragKeyPairEntry.
@@ -97,7 +98,7 @@ public class DragKeyPairEntry extends DragEntry {
             contentStr = sbContent.toString();
 
             // Get drag image
-            image = new ImageIcon(
+            image = new KseIcon(
                     Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/drag_keypair.png")));
         } catch (IOException | GeneralSecurityException ex) {
             throw new CryptoException(res.getString("NoGetKeyPairEntryContent.exception.message"), ex);
@@ -110,7 +111,7 @@ public class DragKeyPairEntry extends DragEntry {
      * @return Entry image
      */
     @Override
-    public ImageIcon getImage() {
+    public Icon getImage() {
         return image;
     }
 

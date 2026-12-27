@@ -22,7 +22,7 @@ package org.kse.gui.crypto.policyinformation;
 import java.awt.Container;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -34,6 +34,7 @@ import org.kse.crypto.x509.PolicyInformationUtil;
 import org.kse.gui.CursorUtil;
 
 import net.miginfocom.swing.MigLayout;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Component to edit a user notice.
@@ -64,7 +65,7 @@ public class JUserNotice extends JPanel {
         jtfUserNotice = new JTextField(20);
         jtfUserNotice.setEditable(false);
 
-        ImageIcon editIcon = new ImageIcon(getClass().getResource("images/edit_user_notice.png"));
+        Icon editIcon = new KseIcon(getClass().getResource("images/edit_user_notice.png"));
         jbEditUserNotice = new JButton(editIcon);
         jbEditUserNotice.setToolTipText(res.getString("JUserNotice.jbEditUserNotice.tooltip"));
         jbEditUserNotice.addActionListener(evt -> {
@@ -76,7 +77,7 @@ public class JUserNotice extends JPanel {
             }
         });
 
-        ImageIcon clearIcon = new ImageIcon(getClass().getResource("images/clear_user_notice.png"));
+        Icon clearIcon = new KseIcon(getClass().getResource("images/clear_user_notice.png"));
         jbClearUserNotice = new JButton(clearIcon);
         jbClearUserNotice.setToolTipText(res.getString("JUserNotice.jbClearUserNotice.tooltip"));
         jbClearUserNotice.addActionListener(evt -> {

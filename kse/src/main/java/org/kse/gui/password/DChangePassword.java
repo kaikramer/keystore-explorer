@@ -22,7 +22,6 @@ package org.kse.gui.password;
 import static org.kse.gui.password.PasswordDialogHelper.createPasswordInputField;
 import static org.kse.gui.password.PasswordDialogHelper.preFillPasswordFields;
 
-import java.awt.BorderLayout;
 import java.awt.Container;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;

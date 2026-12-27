@@ -42,7 +42,6 @@ import java.util.ResourceBundle;
 
 import javax.swing.AbstractAction;
 import javax.swing.ButtonGroup;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
@@ -94,6 +93,7 @@ import org.kse.gui.preferences.PreferencesManager;
 import org.kse.gui.preferences.data.KsePreferences;
 import org.kse.gui.preferences.data.ValiditySettings;
 import org.kse.gui.preferences.data.ValiditySettings.PeriodType;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.DialogViewer;
 import org.kse.utilities.SerialNumbers;
 import org.kse.utilities.asn1.Asn1Exception;
@@ -226,7 +226,7 @@ public class DSignCsr extends JEscDialog {
 
         jbViewCsrPublicKeyDetails = new JButton();
         jbViewCsrPublicKeyDetails.setToolTipText(res.getString("DSignCsr.jbViewCsrPublicKeyDetails.tooltip"));
-        jbViewCsrPublicKeyDetails.setIcon(new ImageIcon(
+        jbViewCsrPublicKeyDetails.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/viewpubkey.png"))));
 
         jlCsrSignatureAlgorithm = new JLabel(res.getString("DSignCsr.jlCsrSignatureAlgorithm.text"));
@@ -768,7 +768,7 @@ public class DSignCsr extends JEscDialog {
         PKCS10CertificationRequest csr = csrBuilder.build(
                 new JcaContentSignerBuilder("SHA256withRSA").setProvider(KSE.BC).build(keyPair.getPrivate()));
 
-        DSignCsr dialog = new DSignCsr(new javax.swing.JFrame(), csr, keyPair.getPublic(), KeyPairType.RSA, null);
+        DSignCsr dialog = new DSignCsr(new JFrame(), csr, keyPair.getPublic(), KeyPairType.RSA, null);
         DialogViewer.run(dialog);
     }
 }

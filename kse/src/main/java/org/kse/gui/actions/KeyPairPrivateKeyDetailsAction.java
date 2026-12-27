@@ -24,8 +24,6 @@ import java.awt.event.KeyEvent;
 import java.security.PrivateKey;
 import java.text.MessageFormat;
 import java.util.Optional;
-
-import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
 import org.kse.crypto.keystore.KseKeyStore;
@@ -33,6 +31,7 @@ import org.kse.gui.KseFrame;
 import org.kse.gui.dialogs.DViewPrivateKey;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 
@@ -54,7 +53,7 @@ public class KeyPairPrivateKeyDetailsAction extends KeyStoreExplorerAction {
         putValue(LONG_DESCRIPTION, res.getString("KeyPairPrivateKeyDetailsAction.statusbar"));
         putValue(NAME, res.getString("KeyPairPrivateKeyDetailsAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("KeyPairPrivateKeyDetailsAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/privkeydetails.png"))));
     }
 

@@ -257,7 +257,7 @@ public class DViewCertificateFingerprint extends JResizableDialog {
                                                             caKeyPair.getPublic(), caKeyPair.getPrivate(),
                                                             SignatureType.SHA224WITHRSAANDMGF1, BigInteger.ONE);
 
-        DViewCertificateFingerprint dialog = new DViewCertificateFingerprint(new javax.swing.JFrame(),
+        DViewCertificateFingerprint dialog = new DViewCertificateFingerprint(new JFrame(),
                                                                              caCert.getEncoded(), DigestType.SHA512);
         DialogViewer.run(dialog);
     }

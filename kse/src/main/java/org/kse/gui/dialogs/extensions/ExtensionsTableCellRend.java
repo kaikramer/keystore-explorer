@@ -22,13 +22,14 @@ package org.kse.gui.dialogs.extensions;
 import java.awt.Component;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Custom cell renderer for the cells of the Extensions table.
@@ -56,13 +57,13 @@ public class ExtensionsTableCellRend extends DefaultTableCellRenderer {
         // Critical column - display an icon representing criticality and
         // tool-tip text
         if (col == 0) {
-            ImageIcon icon = null;
+            Icon icon = null;
 
             if ((Boolean) value) {
-                icon = new ImageIcon(getClass().getResource("images/table/crit_ext.png"));
+                icon = new KseIcon(getClass().getResource("images/table/crit_ext.png"));
                 cell.setToolTipText(res.getString("ExtensionsTableCellRend.CriticalExtension.tooltip"));
             } else {
-                icon = new ImageIcon(getClass().getResource("images/table/noncrit_ext.png"));
+                icon = new KseIcon(getClass().getResource("images/table/noncrit_ext.png"));
                 cell.setToolTipText(res.getString("ExtensionsTableCellRend.NonCriticalExtension.tooltip"));
             }
 

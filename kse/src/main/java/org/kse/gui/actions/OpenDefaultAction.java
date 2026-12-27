@@ -23,8 +23,6 @@ import java.awt.Toolkit;
 import java.awt.event.InputEvent;
 import java.io.File;
 import java.util.HashMap;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
@@ -37,6 +35,7 @@ import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
 import org.kse.gui.passwordmanager.PasswordAndDecision;
 import org.kse.gui.passwordmanager.PasswordManager;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 
 /**
@@ -60,7 +59,7 @@ public class OpenDefaultAction extends OpenAction {
         putValue(LONG_DESCRIPTION, res.getString("OpenDefaultAction.statusbar"));
         putValue(NAME, res.getString("OpenDefaultAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("OpenDefaultAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/opendefault.png"))));
     }
 

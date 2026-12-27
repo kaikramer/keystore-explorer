@@ -21,10 +21,9 @@ package org.kse.gui.actions;
 
 import java.awt.Toolkit;
 
-import javax.swing.ImageIcon;
-
 import org.kse.gui.KseFrame;
 import org.kse.gui.crypto.DProviderInfo;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Action to display the Security Providers information dialog.
@@ -44,7 +43,7 @@ public class SecurityProvidersAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("SecurityProvidersAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("SecurityProvidersAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/secprov.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/secprov.png"))));
     }
 
     /**

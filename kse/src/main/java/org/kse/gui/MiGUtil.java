@@ -19,12 +19,12 @@
  */
 package org.kse.gui;
 
+import org.kse.gui.util.KseIcon;
+
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
-
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JSeparator;
@@ -84,7 +84,7 @@ public class MiGUtil {
      */
     public static JButton createIconButtonSpacer() {
         Image image = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-        JButton button = new JButton(new ImageIcon(image));
+        JButton button = new JButton(new KseIcon(image));
         button.setEnabled(false);
         button.setVisible(false);
         return button;

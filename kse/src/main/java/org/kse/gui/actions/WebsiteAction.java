@@ -24,12 +24,11 @@ import java.awt.Toolkit;
 import java.io.IOException;
 import java.net.URI;
 import java.text.MessageFormat;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import org.kse.KSE;
 import org.kse.gui.KseFrame;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.net.URLs;
 
 /**
@@ -78,7 +77,7 @@ public class WebsiteAction extends KeyStoreExplorerAction {
         putValue(LONG_DESCRIPTION, longDescription);
         putValue(NAME, name);
         putValue(SHORT_DESCRIPTION, shortDescription);
-        putValue(SMALL_ICON, new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource(image))));
+        putValue(SMALL_ICON, new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource(image))));
 
         websiteAddress = url;
     }

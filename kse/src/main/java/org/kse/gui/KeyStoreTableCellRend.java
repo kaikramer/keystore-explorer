@@ -22,13 +22,13 @@ package org.kse.gui;
 import java.awt.Component;
 import java.util.Date;
 import java.util.ResourceBundle;
-
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
 
 import org.bouncycastle.util.encoders.Hex;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.StringUtils;
 
 /**
@@ -58,16 +58,16 @@ public class KeyStoreTableCellRend extends DefaultTableCellRenderer {
 
         // Entry Type column - display an icon representing the type and tool-tip text
         if (col == 0) {
-            ImageIcon icon = null;
+            Icon icon = null;
 
             if (KeyStoreTableModel.EntryType.KEY_PAIR.equals(value)) {
-                icon = new ImageIcon(getClass().getResource("images/table/keypair_entry.png"));
+                icon = new KseIcon(getClass().getResource("images/table/keypair_entry.png"));
                 cell.setToolTipText(res.getString("KeyStoreTableCellRend.KeyPairEntry.tooltip"));
             } else if (KeyStoreTableModel.EntryType.TRUST_CERT.equals(value)) {
-                icon = new ImageIcon(getClass().getResource("images/table/trustcert_entry.png"));
+                icon = new KseIcon(getClass().getResource("images/table/trustcert_entry.png"));
                 cell.setToolTipText(res.getString("KeyStoreTableCellRend.TrustCertEntry.tooltip"));
             } else {
-                icon = new ImageIcon(getClass().getResource("images/table/key_entry.png"));
+                icon = new KseIcon(getClass().getResource("images/table/key_entry.png"));
                 cell.setToolTipText(res.getString("KeyStoreTableCellRend.KeyEntry.tooltip"));
             }
 
@@ -85,15 +85,15 @@ public class KeyStoreTableCellRend extends DefaultTableCellRenderer {
                 cell.setToolTipText(res.getString("KeyStoreTableCellRend.NoLockStatus.tooltip"));
                 cell.setHorizontalAlignment(CENTER);
             } else {
-                ImageIcon icon = null;
+                Icon icon = null;
 
                 if (value.equals(Boolean.TRUE)) {
                     // Locked
-                    icon = new ImageIcon(getClass().getResource("images/table/locked_entry.png"));
+                    icon = new KseIcon(getClass().getResource("images/table/locked_entry.png"));
                     cell.setToolTipText(res.getString("KeyStoreTableCellRend.LockedEntry.tooltip"));
                 } else {
                     // Unlocked
-                    icon = new ImageIcon(getClass().getResource("images/table/unlocked_entry.png"));
+                    icon = new KseIcon(getClass().getResource("images/table/unlocked_entry.png"));
                     cell.setToolTipText(res.getString("KeyStoreTableCellRend.UnlockedEntry.tooltip"));
                 }
 
@@ -112,17 +112,17 @@ public class KeyStoreTableCellRend extends DefaultTableCellRenderer {
                 cell.setToolTipText(res.getString("KeyStoreTableCellRend.NoCertExpiry.tooltip"));
                 cell.setHorizontalAlignment(CENTER);
             } else {
-                ImageIcon icon = null;
+                Icon icon = null;
                 if (KeyStoreTableModel.Expiration.EXPIRED.equals(value)) {
-                    icon = new ImageIcon(getClass().getResource("images/table/cert_expired_entry.png"));
+                    icon = new KseIcon(getClass().getResource("images/table/cert_expired_entry.png"));
                     cell.setToolTipText(res.getString("KeyStoreTableCellRend.CertExpiredEntry.tooltip"));
                 } else {
                     if (KeyStoreTableModel.Expiration.ALMOST_EXPIRED.equals(value)) {
-                        icon = new ImageIcon(getClass().getResource("images/table/cert_old_entry.png"));
+                        icon = new KseIcon(getClass().getResource("images/table/cert_old_entry.png"));
                         cell.setToolTipText(res.getString("KeyStoreTableCellRend.CertAlmostExpiredEntry.tooltip"));
                     } else {
                         // Unexpired
-                        icon = new ImageIcon(getClass().getResource("images/table/cert_unexpired_entry.png"));
+                        icon = new KseIcon(getClass().getResource("images/table/cert_unexpired_entry.png"));
                         cell.setToolTipText(res.getString("KeyStoreTableCellRend.CertUnexpiredEntry.tooltip"));
                     }
                 }

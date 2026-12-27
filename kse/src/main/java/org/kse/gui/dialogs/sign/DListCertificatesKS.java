@@ -34,7 +34,6 @@ import java.util.ResourceBundle;
 import javax.swing.AbstractAction;
 import javax.swing.ComboBoxModel;
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
@@ -50,6 +49,7 @@ import org.kse.gui.KseFrame;
 import org.kse.gui.PlatformUtil;
 import org.kse.gui.actions.OpenAction;
 import org.kse.gui.components.JResizableDialog;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.DialogViewer;
 import org.kse.utilities.history.KeyStoreHistory;
 
@@ -98,7 +98,7 @@ public class DListCertificatesKS extends JResizableDialog {
         jcbKeyStore.setPreferredSize(new Dimension(200, 20));
 
         jbLoadKeystore = new JButton();
-        jbLoadKeystore.setIcon(new ImageIcon(getClass().getResource("images/open.png")));
+        jbLoadKeystore.setIcon(new KseIcon(getClass().getResource("images/open.png")));
         jbLoadKeystore.setToolTipText(res.getString("DListCertificatesKS.jbLoadKeystore.tooltip"));
 
         jListCertificates = new JListCertificates();

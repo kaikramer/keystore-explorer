@@ -25,7 +25,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 import javax.swing.Action;
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -57,7 +57,7 @@ public class JQuickStartButton extends JPanel {
      * @param darkForeground     Foreground color for text in dark LNF
      * @param darkRollOverColor  Rollover color for text in dark LNF
      */
-    public JQuickStartButton(Action action, String test, final ImageIcon icon, final ImageIcon rollOverIcon,
+    public JQuickStartButton(Action action, String test, final Icon icon, final Icon rollOverIcon,
                              final Color lightForeground, final Color lightRollOverColor,
                              final Color darkForeground, final Color darkRollOverColor) {
         this.lightForeground = lightForeground;
@@ -69,7 +69,7 @@ public class JQuickStartButton extends JPanel {
         jbWelcome = new JButton();
         jbWelcome.setAction(action);
 
-        jbWelcome.setSize(icon.getImage().getWidth(null), icon.getImage().getHeight(null));
+        jbWelcome.setSize(icon.getIconWidth(), icon.getIconHeight());
         jbWelcome.setIcon(icon);
 
         // We'll do our own roll-over using mouse and action event handlers

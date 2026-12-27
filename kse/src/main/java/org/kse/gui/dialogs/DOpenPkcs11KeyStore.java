@@ -38,7 +38,6 @@ import java.util.ResourceBundle;
 import javax.swing.AbstractAction;
 import javax.swing.ButtonGroup;
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
@@ -65,6 +64,7 @@ import org.kse.gui.preferences.PreferencesManager;
 import org.kse.gui.preferences.data.KsePreferences;
 
 import net.miginfocom.swing.MigLayout;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Dialog used to retrieve the type to use in the creation of a new KeyStore.
@@ -145,7 +145,7 @@ public class DOpenPkcs11KeyStore extends JEscDialog {
         jtfP11Library.setModel(new DefaultComboBoxModel<>(getLibraryList()));
 
         jbP11LibraryBrowse = new JButton();
-        jbP11LibraryBrowse.setIcon(new ImageIcon(getClass().getResource("images/open.png")));
+        jbP11LibraryBrowse.setIcon(new KseIcon(getClass().getResource("images/open.png")));
         jbP11LibraryBrowse.setToolTipText(res.getString("DOpenPkcs11KeyStore.jbP11LibraryBrowse.tooltip"));
 
         jlSlotListIndex = new JLabel(res.getString("DOpenPkcs11KeyStore.jlSlotListIndex.text"));

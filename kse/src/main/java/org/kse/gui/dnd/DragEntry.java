@@ -21,7 +21,7 @@ package org.kse.gui.dnd;
 
 import java.text.MessageFormat;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 
 /**
  * Abstract base class for all draggable KeyStore entries.
@@ -61,7 +61,7 @@ public abstract class DragEntry {
      *
      * @return Entry image
      */
-    public abstract ImageIcon getImage();
+    public abstract Icon getImage();
 
     /**
      * Get entry file extension. Used to generate file name.

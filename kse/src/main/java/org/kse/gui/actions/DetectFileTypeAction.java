@@ -25,7 +25,6 @@ import java.io.FileNotFoundException;
 import java.nio.file.NoSuchFileException;
 import java.text.MessageFormat;
 
-import javax.swing.ImageIcon;
 import com.formdev.flatlaf.util.SystemFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
@@ -36,6 +35,7 @@ import org.kse.gui.CurrentDirectory;
 import org.kse.gui.FileChooserFactory;
 import org.kse.gui.KseFrame;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Action to detect crypto file type.
@@ -55,7 +55,7 @@ public class DetectFileTypeAction extends KeyStoreExplorerAction {
         putValue(LONG_DESCRIPTION, res.getString("DetectFileTypeAction.statusbar"));
         putValue(NAME, res.getString("DetectFileTypeAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("DetectFileTypeAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/detectfiletype.png"))));
     }
 
@@ -103,7 +103,7 @@ public class DetectFileTypeAction extends KeyStoreExplorerAction {
 
             JOptionPane.showMessageDialog(frame, message,
                                           res.getString("DetectFileTypeAction.CryptographicFileType.Title"),
-                                          JOptionPane.PLAIN_MESSAGE, new ImageIcon(
+                                          JOptionPane.PLAIN_MESSAGE, new KseIcon(
                             getClass().getResource(res.getString("DetectFileTypeAction.DetectFileType.icon"))));
         } catch (FileNotFoundException | NoSuchFileException ex) {
             JOptionPane.showMessageDialog(frame,

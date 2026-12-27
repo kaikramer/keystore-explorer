@@ -21,8 +21,6 @@ package org.kse.gui.actions;
 
 import java.awt.Toolkit;
 import java.text.MessageFormat;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import org.kse.KSE;
@@ -30,6 +28,7 @@ import org.kse.crypto.keystore.KseKeyStore;
 import org.kse.gui.KseFrame;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 
@@ -51,7 +50,7 @@ public class UnlockKeyAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("UnlockKeyAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("UnlockKeyAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/unlock.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/unlock.png"))));
     }
 
     /**

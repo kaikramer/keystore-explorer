@@ -45,7 +45,6 @@ import java.text.MessageFormat;
 import java.util.ResourceBundle;
 
 import javax.swing.AbstractAction;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
@@ -94,6 +93,7 @@ import org.kse.gui.PlatformUtil;
 import org.kse.gui.components.JEscDialog;
 import org.kse.gui.error.DError;
 import org.kse.gui.table.ToolTipTable;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.DialogViewer;
 import org.kse.utilities.oid.ObjectIdComparator;
 import org.kse.utilities.os.OperatingSystem;
@@ -190,7 +190,7 @@ public class DAddExtensions extends JEscDialog {
 
     private void initComponents() {
         jbAdd = new JButton(
-                new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/add_ext.png"))));
+                new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/add_ext.png"))));
         jbAdd.setMargin(new Insets(2, 2, 2, 2));
         jbAdd.setToolTipText(res.getString("DAddExtensions.jbAdd.tooltip"));
         jbAdd.setMnemonic(res.getString("DAddExtensions.jbAdd.mnemonic").charAt(0));
@@ -205,7 +205,7 @@ public class DAddExtensions extends JEscDialog {
         });
 
         jbEdit = new JButton(
-                new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/edit_ext.png"))));
+                new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/edit_ext.png"))));
         jbEdit.setMargin(new Insets(2, 2, 2, 2));
         jbEdit.setToolTipText(res.getString("DAddExtensions.jbEdit.tooltip"));
         jbEdit.setMnemonic(res.getString("DAddExtensions.jbEdit.mnemonic").charAt(0));
@@ -221,7 +221,7 @@ public class DAddExtensions extends JEscDialog {
             }
         });
 
-        jbToggleCriticality = new JButton(new ImageIcon(
+        jbToggleCriticality = new JButton(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/toggle_ext_crit.png"))));
         jbToggleCriticality.setMargin(new Insets(2, 2, 2, 2));
         jbToggleCriticality.setToolTipText(res.getString("DAddExtensions.jbToggleCriticality.tooltip"));
@@ -238,7 +238,7 @@ public class DAddExtensions extends JEscDialog {
             }
         });
 
-        jbRemove = new JButton(new ImageIcon(
+        jbRemove = new JButton(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/remove_ext.png"))));
         jbRemove.setMargin(new Insets(2, 2, 2, 2));
         jbRemove.setToolTipText(res.getString("DAddExtensions.jbRemove.tooltip"));

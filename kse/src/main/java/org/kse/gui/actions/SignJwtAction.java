@@ -27,8 +27,6 @@ import java.security.PublicKey;
 import java.security.cert.Certificate;
 import java.security.interfaces.ECPublicKey;
 
-import javax.swing.ImageIcon;
-
 import org.kse.crypto.keypair.KeyPairType;
 import org.kse.crypto.keypair.KeyPairUtil;
 import org.kse.crypto.keystore.KseKeyStore;
@@ -41,6 +39,7 @@ import org.kse.gui.dialogs.sign.CustomClaim;
 import org.kse.gui.dialogs.sign.DSignJwt;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 
@@ -69,7 +68,7 @@ public class SignJwtAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("SignJwtAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("SignJwtAction.tooltip"));
         putValue(SMALL_ICON,
-                new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/signcrl.png"))));
+                new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/signcrl.png"))));
     }
 
     @Override

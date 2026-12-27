@@ -23,14 +23,13 @@ import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.security.PublicKey;
 import java.text.MessageFormat;
-
-import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
 import org.kse.crypto.keystore.KseKeyStore;
 import org.kse.gui.KseFrame;
 import org.kse.gui.dialogs.DViewPublicKey;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 
@@ -53,7 +52,7 @@ public class TrustedCertificatePublicKeyDetailsAction extends KeyStoreExplorerAc
         putValue(LONG_DESCRIPTION, res.getString("TrustedCertificatePublicKeyDetailsAction.statusbar"));
         putValue(NAME, res.getString("TrustedCertificatePublicKeyDetailsAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("TrustedCertificatePublicKeyDetailsAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/trustcertpubkeydetails.png"))));
     }
 

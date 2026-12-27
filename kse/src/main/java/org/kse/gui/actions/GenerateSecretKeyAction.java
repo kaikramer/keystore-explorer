@@ -24,7 +24,6 @@ import java.awt.event.InputEvent;
 import java.text.MessageFormat;
 
 import javax.crypto.SecretKey;
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
@@ -37,6 +36,7 @@ import org.kse.gui.dialogs.DGenerateSecretKey;
 import org.kse.gui.dialogs.DGetAlias;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.AliasUtil;
 import org.kse.utilities.history.HistoryAction;
 import org.kse.utilities.history.KeyStoreHistory;
@@ -62,7 +62,7 @@ public class GenerateSecretKeyAction extends KeyStoreExplorerAction implements H
         putValue(LONG_DESCRIPTION, res.getString("GenerateSecretKeyAction.statusbar"));
         putValue(NAME, res.getString("GenerateSecretKeyAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("GenerateSecretKeyAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/genseckey.png"))));
     }
 

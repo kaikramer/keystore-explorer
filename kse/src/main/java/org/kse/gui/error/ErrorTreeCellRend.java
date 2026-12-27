@@ -19,10 +19,12 @@
  */
 package org.kse.gui.error;
 
+import org.kse.gui.util.KseIcon;
+
 import java.awt.Component;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JLabel;
 import javax.swing.JTree;
 import javax.swing.tree.DefaultMutableTreeNode;
@@ -56,16 +58,16 @@ public class ErrorTreeCellRend extends DefaultTreeCellRenderer {
 
         DefaultMutableTreeNode node = (DefaultMutableTreeNode) value;
         Object userValue = node.getUserObject();
-        ImageIcon icon = null;
+        Icon icon = null;
 
         if (userValue instanceof Throwable) {
-            icon = new ImageIcon(getClass().getResource("images/error_node.png"));
+            icon = new KseIcon(getClass().getResource("images/error_node.png"));
             cell.setToolTipText(res.getString("ErrorTreeCellRend.Error.tooltip"));
         } else if (userValue instanceof StackTraceElement) {
-            icon = new ImageIcon(getClass().getResource("images/stacktrace_node.png"));
+            icon = new KseIcon(getClass().getResource("images/stacktrace_node.png"));
             cell.setToolTipText(res.getString("ErrorTreeCellRend.StackTrace.tooltip"));
         } else {
-            icon = new ImageIcon(getClass().getResource("images/root_node.png"));
+            icon = new KseIcon(getClass().getResource("images/root_node.png"));
             cell.setToolTipText(res.getString("ErrorTreeCellRend.Root.tooltip"));
         }
 

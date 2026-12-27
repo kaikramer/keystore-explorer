@@ -35,7 +35,6 @@ import java.util.Base64;
 import java.util.HashMap;
 import java.util.Optional;
 
-import javax.swing.ImageIcon;
 import com.formdev.flatlaf.util.SystemFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
@@ -69,6 +68,7 @@ import org.kse.gui.error.Problem;
 import org.kse.gui.password.DGetPassword;
 import org.kse.gui.passwordmanager.Password;
 import org.kse.gui.passwordmanager.PasswordManager;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.io.FileNameUtil;
 
 /**
@@ -90,7 +90,7 @@ public class ExamineFileAction extends KeyStoreExplorerAction {
         putValue(LONG_DESCRIPTION, res.getString("ExamineFileAction.statusbar"));
         putValue(NAME, res.getString("ExamineFileAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("ExamineFileAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/examinefile.png"))));
     }
 

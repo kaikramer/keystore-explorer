@@ -25,13 +25,12 @@ import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.net.URI;
 import java.text.MessageFormat;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
 import org.kse.KSE;
 import org.kse.gui.KseFrame;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.net.URLs;
 
 /**
@@ -55,7 +54,7 @@ public class HelpAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("HelpAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("HelpAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/help.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/help.png"))));
 
         websiteAddress = URLs.KSE_USER_MANUAL + KSE.getUserManualVersion() + "/";
     }

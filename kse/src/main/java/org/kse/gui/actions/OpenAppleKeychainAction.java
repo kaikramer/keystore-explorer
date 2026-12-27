@@ -22,8 +22,6 @@ package org.kse.gui.actions;
 
 import java.awt.Toolkit;
 import java.awt.event.InputEvent;
-
-import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
 import org.kse.crypto.keystore.KeyStoreUtil;
@@ -32,6 +30,7 @@ import org.kse.gui.KseFrame;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
 import org.kse.gui.preferences.data.PasswordGeneratorSettings;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.rng.PasswordGenerator;
 
@@ -56,7 +55,7 @@ public class OpenAppleKeychainAction extends OpenAction {
         putValue(LONG_DESCRIPTION, res.getString("OpenAppleKeychainAction.statusbar"));
         putValue(NAME, res.getString("OpenAppleKeychainAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("OpenAppleKeychainAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/openapplekeychain.png"))));
     }
 

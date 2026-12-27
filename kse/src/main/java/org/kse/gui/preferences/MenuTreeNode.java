@@ -20,9 +20,11 @@
 
 package org.kse.gui.preferences;
 
+import org.kse.gui.util.KseIcon;
+
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 
 /**
  * MenuTreeNode class to compile a set of items used for tree nodes
@@ -31,14 +33,14 @@ class MenuTreeNode {
     private ResourceBundle res = ResourceBundle.getBundle("org/kse/gui/preferences/resources");
 
     private String name;
-    private ImageIcon icon;
+    private Icon icon;
     private String tooltip;
     private String card;
 
     public MenuTreeNode(String name, String icon, String tooltip, String card) {
         super();
         this.name = res.getString(name);
-        this.icon = new ImageIcon(this.getClass().getResource(icon));
+        this.icon = new KseIcon(this.getClass().getResource(icon));
         this.tooltip = res.getString(tooltip);
         this.card = card;
     }
@@ -55,12 +57,12 @@ class MenuTreeNode {
         this.name = res.getString(name);
     }
 
-    public ImageIcon getLabelIcon() {
+    public Icon getLabelIcon() {
         return icon;
     }
 
     public void setLabelIcon(String icon) {
-        this.icon = new ImageIcon(this.getClass().getResource(icon));
+        this.icon = new KseIcon(this.getClass().getResource(icon));
     }
 
     public String getToolTip() {

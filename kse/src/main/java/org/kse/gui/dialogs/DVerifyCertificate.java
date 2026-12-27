@@ -34,7 +34,6 @@ import javax.swing.AbstractAction;
 import javax.swing.ButtonGroup;
 import javax.swing.ComboBoxModel;
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -58,6 +57,7 @@ import org.kse.gui.KseFrame;
 import org.kse.gui.MiGUtil;
 import org.kse.gui.PlatformUtil;
 import org.kse.gui.actions.OpenAction;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.DialogViewer;
 import org.kse.utilities.history.KeyStoreHistory;
 
@@ -137,7 +137,7 @@ public class DVerifyCertificate extends JEscDialog {
         jtfCrlFile.setToolTipText(res.getString("DVerifyCertificate.jtfCrlFile.tooltip"));
 
         jbLoadCrl = new JButton();
-        jbLoadCrl.setIcon(new ImageIcon(getClass().getResource("images/open.png")));
+        jbLoadCrl.setIcon(new KseIcon(getClass().getResource("images/open.png")));
         jbLoadCrl.setToolTipText(res.getString("DVerifyCertificate.jbLoadCrl.tooltip"));
         jbLoadCrl.setEnabled(false);
 
@@ -177,7 +177,7 @@ public class DVerifyCertificate extends JEscDialog {
         jcbKeyStore.setEnabled(false);
 
         jbLoadKeystore = new JButton();
-        jbLoadKeystore.setIcon(new ImageIcon(getClass().getResource("images/open.png")));
+        jbLoadKeystore.setIcon(new KseIcon(getClass().getResource("images/open.png")));
         jbLoadKeystore.setToolTipText(res.getString("DVerifyCertificate.jbLoadKeystore.tooltip"));
         jbLoadKeystore.setEnabled(false);
 
@@ -398,6 +398,6 @@ public class DVerifyCertificate extends JEscDialog {
     }
 
     public static void main(String[] args) throws Exception {
-        DialogViewer.run(new DVerifyCertificate(new javax.swing.JFrame(), "Test", null));
+        DialogViewer.run(new DVerifyCertificate(new JFrame(), "Test", null));
     }
 }

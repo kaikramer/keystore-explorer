@@ -63,7 +63,6 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JComponent;
@@ -206,6 +205,7 @@ import org.kse.gui.statusbar.StatusBar;
 import org.kse.gui.statusbar.StatusBarChangeHandler;
 import org.kse.gui.table.TableUtil;
 import org.kse.gui.table.ToolTipTable;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.buffer.Buffer;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
@@ -726,7 +726,7 @@ public final class KseFrame implements StatusBar {
         jmFile.add(jmiOpen);
 
         jmOpenSpecial = new JMenu(res.getString("KseFrame.jmOpenSpecial.text"));
-        jmOpenSpecial.setIcon(new ImageIcon(
+        jmOpenSpecial.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/menu/openspecial.png"))));
         PlatformUtil.setMnemonic(jmOpenSpecial, res.getString("KseFrame.jmOpenSpecial.mnemonic").charAt(0));
         jmFile.add(jmOpenSpecial);
@@ -829,7 +829,7 @@ public final class KseFrame implements StatusBar {
         jmFile.addSeparator();
 
         jmrfRecentFiles = new JMenuRecentFiles(res.getString("KseFrame.jmrfRecentFiles.text"));
-        jmrfRecentFiles.setIcon(new ImageIcon(
+        jmrfRecentFiles.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/menu/recentfiles.png"))));
         PlatformUtil.setMnemonic(jmrfRecentFiles, res.getString("KseFrame.jmrfRecentFiles.mnemonic").charAt(0));
         jmFile.add(jmrfRecentFiles);
@@ -925,7 +925,7 @@ public final class KseFrame implements StatusBar {
         jmView.addSeparator();
 
         jmTabStyle = new JMenu(res.getString("KseFrame.jmTabStyle.text"));
-        jmTabStyle.setIcon(new ImageIcon(
+        jmTabStyle.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/menu/tabstyle.png"))));
         PlatformUtil.setMnemonic(jmTabStyle, res.getString("KseFrame.jmTabStyle.mnemonic").charAt(0));
         jmView.add(jmTabStyle);
@@ -1029,7 +1029,7 @@ public final class KseFrame implements StatusBar {
         jmTools.add(jmiSetPassword);
 
         jmChangeType = new JMenu(res.getString("KseFrame.jmChangeType.text"));
-        jmChangeType.setIcon(new ImageIcon(
+        jmChangeType.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/menu/keystoretype.png"))));
         PlatformUtil.setMnemonic(jmChangeType, res.getString("KseFrame.jmChangeType.mnemonic").charAt(0));
         jmChangeType.setEnabled(false);
@@ -1177,7 +1177,7 @@ public final class KseFrame implements StatusBar {
         jmHelp.addSeparator();
 
         jmOnlineResources = new JMenu(res.getString("KseFrame.jmOnlineResources.text"));
-        jmOnlineResources.setIcon(new ImageIcon(
+        jmOnlineResources.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/menu/online.png"))));
         PlatformUtil.setMnemonic(jmOnlineResources, res.getString("KseFrame.jmOnlineResources.mnemonic").charAt(0));
         jmHelp.add(jmOnlineResources);
@@ -2099,7 +2099,7 @@ public final class KseFrame implements StatusBar {
         jpmKeyStore.add(jmiKeyStoreSetPassword);
 
         jmKeyStoreChangeType = new JMenu(res.getString("KseFrame.jmChangeType.text"));
-        jmKeyStoreChangeType.setIcon(new ImageIcon(
+        jmKeyStoreChangeType.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/menu/keystoretype.png"))));
         PlatformUtil.setMnemonic(jmKeyStoreChangeType, res.getString("KseFrame.jmChangeType.mnemonic").charAt(0));
         jpmKeyStore.add(jmKeyStoreChangeType);
@@ -2202,7 +2202,7 @@ public final class KseFrame implements StatusBar {
         jpmKeyPair = new JPopupMenu();
 
         jmKeyPairDetails = new JMenu(res.getString("KseFrame.jmKeyPairDetails.text"));
-        jmKeyPairDetails.setIcon(new ImageIcon(
+        jmKeyPairDetails.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/menu/keypairdetails.png"))));
 
         jmiKeyPairCertificateChainDetails = new JMenuItem(keyPairCertificateChainDetailsAction);
@@ -2230,7 +2230,7 @@ public final class KseFrame implements StatusBar {
         new StatusBarChangeHandler(jmiKeyPairCopy, (String) copyKeyPairAction.getValue(Action.LONG_DESCRIPTION), this);
 
         jmKeyPairExport = new JMenu(res.getString("KseFrame.jmKeyPairExport.text"));
-        jmKeyPairExport.setIcon(new ImageIcon(
+        jmKeyPairExport.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/menu/keypairexport.png"))));
 
         jmiKeyPairExport = new JMenuItem(exportKeyPairAction);
@@ -2265,7 +2265,7 @@ public final class KseFrame implements StatusBar {
                                    (String) verifyCertificateAction.getValue(Action.LONG_DESCRIPTION), this);
 
         jmKeyPairImportCaReply = new JMenu(res.getString("KseFrame.jmKeyPairImportCaReply.text"));
-        jmKeyPairImportCaReply.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(
+        jmKeyPairImportCaReply.setIcon(new KseIcon(Toolkit.getDefaultToolkit().createImage(
                 getClass().getResource("images/menu/keypairimportcareply.png"))));
 
         jmiKeyPairImportCaReplyFile = new JMenuItem(importCaReplyFromFileAction);
@@ -2279,7 +2279,7 @@ public final class KseFrame implements StatusBar {
                                    (String) importCaReplyFromClipboardAction.getValue(Action.LONG_DESCRIPTION), this);
 
         jmKeyPairEditCertChain = new JMenu(res.getString("KseFrame.jmKeyPairEditCertChain.text"));
-        jmKeyPairEditCertChain.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(
+        jmKeyPairEditCertChain.setIcon(new KseIcon(Toolkit.getDefaultToolkit().createImage(
                 getClass().getResource("images/menu/keypaireditcertchain.png"))));
 
         jmiKeyPairEditCertChainAppendCert = new JMenuItem(appendToCertificateChainAction);
@@ -2293,7 +2293,7 @@ public final class KseFrame implements StatusBar {
                                    (String) removeFromCertificateChainAction.getValue(Action.LONG_DESCRIPTION), this);
 
         jmKeyPairSign = new JMenu(res.getString("KseFrame.jmKeyPairSign.text"));
-        jmKeyPairSign.setIcon(new ImageIcon(
+        jmKeyPairSign.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/menu/keypairsign.png"))));
 
         jmiKeyPairSignCsr = new JMenuItem(signCsrAction);
@@ -2389,7 +2389,7 @@ public final class KseFrame implements StatusBar {
         jpmTrustedCertificate = new JPopupMenu();
 
         jmTrustedCertificateDetails = new JMenu(res.getString("KseFrame.jmTrustedCertificateDetails.text"));
-        jmTrustedCertificateDetails.setIcon(new ImageIcon(
+        jmTrustedCertificateDetails.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/menu/trustcertdetails.png"))));
 
         jmiTrustedCertificateDetails = new JMenuItem(trustedCertificateDetailsAction);
@@ -2414,7 +2414,7 @@ public final class KseFrame implements StatusBar {
                                    (String) copyTrustedCertificateAction.getValue(Action.LONG_DESCRIPTION), this);
 
         jmTrustedCertificateExport = new JMenu(res.getString("KseFrame.jmTrustedCertificateExport.text"));
-        jmTrustedCertificateExport.setIcon(new ImageIcon(
+        jmTrustedCertificateExport.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/menu/trustcertexport.png"))));
 
         jmiTrustedCertificateExport = new JMenuItem(exportTrustedCertificateAction);

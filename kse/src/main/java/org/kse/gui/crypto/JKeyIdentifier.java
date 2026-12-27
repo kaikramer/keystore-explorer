@@ -23,7 +23,7 @@ import java.awt.Container;
 import java.security.PublicKey;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -33,6 +33,7 @@ import javax.swing.JTextField;
 import org.kse.crypto.CryptoException;
 import org.kse.gui.CursorUtil;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.io.HexUtil;
 
 import net.miginfocom.swing.MigLayout;
@@ -69,7 +70,7 @@ public class JKeyIdentifier extends JPanel {
         jtfKeyIdentifier = new JTextField(40);
         jtfKeyIdentifier.setEditable(false);
 
-        ImageIcon editIcon = new ImageIcon(getClass().getResource("images/edit_key_id.png"));
+        Icon editIcon = new KseIcon(getClass().getResource("images/edit_key_id.png"));
         jbEditKeyIdentifier = new JButton(editIcon);
         jbEditKeyIdentifier.setToolTipText(res.getString("JKeyIdentifier.jbEditKeyIdentifier.tooltip"));
         jbEditKeyIdentifier.addActionListener(evt -> {
@@ -81,7 +82,7 @@ public class JKeyIdentifier extends JPanel {
             }
         });
 
-        ImageIcon clearIcon = new ImageIcon(getClass().getResource("images/clear_key_id.png"));
+        Icon clearIcon = new KseIcon(getClass().getResource("images/clear_key_id.png"));
         jbClearKeyIdentifier = new JButton(clearIcon);
         jbClearKeyIdentifier.setToolTipText(res.getString("JKeyIdentifier.jbClearKeyIdentifier.tooltip"));
         jbClearKeyIdentifier.addActionListener(evt -> {

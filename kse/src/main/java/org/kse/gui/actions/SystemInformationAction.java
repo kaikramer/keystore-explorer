@@ -21,10 +21,9 @@ package org.kse.gui.actions;
 
 import java.awt.Toolkit;
 
-import javax.swing.ImageIcon;
-
 import org.kse.gui.KseFrame;
 import org.kse.gui.about.DSystemInformation;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Action to display the system information dialog.
@@ -43,7 +42,7 @@ public class SystemInformationAction extends KeyStoreExplorerAction {
         putValue(LONG_DESCRIPTION, res.getString("SystemInformationAction.statusbar"));
         putValue(NAME, res.getString("SystemInformationAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("SystemInformationAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/systeminfo.png"))));
     }
 

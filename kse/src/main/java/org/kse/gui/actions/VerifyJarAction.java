@@ -41,7 +41,6 @@ import java.util.jar.Attributes;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
-import javax.swing.ImageIcon;
 import com.formdev.flatlaf.util.SystemFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
@@ -62,6 +61,7 @@ import org.kse.gui.FileChooserFactory;
 import org.kse.gui.KseFrame;
 import org.kse.gui.dialogs.DViewSignedJar;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Action to verify a digitally signed JAR file.
@@ -81,7 +81,7 @@ public class VerifyJarAction extends AuthorityCertificatesVerifyAction {
         putValue(LONG_DESCRIPTION, res.getString("VerifyJarAction.statusbar"));
         putValue(NAME, res.getString("VerifyJarAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("VerifyJarAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/verifyjar.png"))));
     }
 

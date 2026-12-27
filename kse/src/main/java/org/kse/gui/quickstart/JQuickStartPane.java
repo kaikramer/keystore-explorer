@@ -30,7 +30,7 @@ import java.awt.dnd.DropTargetEvent;
 import java.awt.dnd.DropTargetListener;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JPanel;
 
 import org.kse.gui.KseFrame;
@@ -43,6 +43,7 @@ import org.kse.gui.actions.OpenCaCertificatesAction;
 import org.kse.gui.actions.OpenDefaultAction;
 import org.kse.gui.components.JEscFrame;
 import org.kse.gui.dnd.DroppedFileHandler;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.DialogViewer;
 
 import net.miginfocom.swing.MigLayout;
@@ -100,8 +101,8 @@ public class JQuickStartPane extends JGradientPanel implements DropTargetListene
 
         Toolkit toolKit = Toolkit.getDefaultToolkit();
 
-        ImageIcon newImage = new ImageIcon(toolKit.createImage(getClass().getResource("images/new.png")));
-        ImageIcon newImageRollOver = new ImageIcon(
+        Icon newImage = new KseIcon(toolKit.createImage(getClass().getResource("images/new.png")));
+        Icon newImageRollOver = new KseIcon(
                 toolKit.createImage(getClass().getResource("images/new_rollover.png")));
         jqsbNewKeyStore = new JQuickStartButton(new NewAction(kseFrame),
                                                 res.getString("JQuickStartPane.jqsbNewKeyStore.text"), newImage,
@@ -109,8 +110,8 @@ public class JQuickStartPane extends JGradientPanel implements DropTargetListene
                                                 DARK_TEXT_COLOR, DARK_TEXT_ROLLOVER_COLOR);
         jqsbNewKeyStore.setOpaque(false);
 
-        ImageIcon openImage = new ImageIcon(toolKit.createImage(getClass().getResource("images/open.png")));
-        ImageIcon openImageRollOver = new ImageIcon(
+        Icon openImage = new KseIcon(toolKit.createImage(getClass().getResource("images/open.png")));
+        Icon openImageRollOver = new KseIcon(
                 toolKit.createImage(getClass().getResource("images/open_rollover.png")));
         jqsbOpenKeyStore = new JQuickStartButton(new OpenAction(kseFrame),
                                                  res.getString("JQuickStartPane.jqsbOpenKeyStore.text"), openImage,
@@ -118,9 +119,9 @@ public class JQuickStartPane extends JGradientPanel implements DropTargetListene
                                                  DARK_TEXT_COLOR, DARK_TEXT_ROLLOVER_COLOR);
         jqsbOpenKeyStore.setOpaque(false);
 
-        ImageIcon openDefaultImage = new ImageIcon(
+        Icon openDefaultImage = new KseIcon(
                 toolKit.createImage(getClass().getResource("images/opendefault.png")));
-        ImageIcon openDefaultImageRollOver = new ImageIcon(
+        Icon openDefaultImageRollOver = new KseIcon(
                 toolKit.createImage(getClass().getResource("images/opendefault_rollover.png")));
         jqsbOpenDefaultKeyStore = new JQuickStartButton(new OpenDefaultAction(kseFrame),
                                                         res.getString("JQuickStartPane.jqsbOpenDefaultKeyStore.text"),
@@ -129,9 +130,9 @@ public class JQuickStartPane extends JGradientPanel implements DropTargetListene
                                                         DARK_TEXT_COLOR, DARK_TEXT_ROLLOVER_COLOR);
         jqsbOpenDefaultKeyStore.setOpaque(false);
 
-        ImageIcon openCaCertificatesImage = new ImageIcon(
+        Icon openCaCertificatesImage = new KseIcon(
                 toolKit.createImage(getClass().getResource("images/opencacerts.png")));
-        ImageIcon openCaCertificatesImageRollOver = new ImageIcon(
+        Icon openCaCertificatesImageRollOver = new KseIcon(
                 toolKit.createImage(getClass().getResource("images/opencacerts_rollover.png")));
         jqsbOpenCaCertificatesKeyStore = new JQuickStartButton(new OpenCaCertificatesAction(kseFrame), res.getString(
                 "JQuickStartPane.jqsbOpenCaCertificatesKeyStore.text"), openCaCertificatesImage,
@@ -140,9 +141,9 @@ public class JQuickStartPane extends JGradientPanel implements DropTargetListene
                                                                DARK_TEXT_COLOR, DARK_TEXT_ROLLOVER_COLOR);
         jqsbOpenCaCertificatesKeyStore.setOpaque(false);
 
-        ImageIcon examineCertificateImage = new ImageIcon(
+        Icon examineCertificateImage = new KseIcon(
                 toolKit.createImage(getClass().getResource("images/examinecert.png")));
-        ImageIcon examineCertificateImageRollOver = new ImageIcon(
+        Icon examineCertificateImageRollOver = new KseIcon(
                 toolKit.createImage(getClass().getResource("images/examinecert_rollover.png")));
         jqsbExamineCertificate = new JQuickStartButton(new ExamineFileAction(kseFrame),
                                                        res.getString("JQuickStartPane.jqsbExamineCertificate.text"),
@@ -151,8 +152,8 @@ public class JQuickStartPane extends JGradientPanel implements DropTargetListene
                                                        DARK_TEXT_COLOR, DARK_TEXT_ROLLOVER_COLOR);
         jqsbExamineCertificate.setOpaque(false);
 
-        ImageIcon helpImage = new ImageIcon(toolKit.createImage(getClass().getResource("images/help.png")));
-        ImageIcon helpImageRollOver = new ImageIcon(
+        Icon helpImage = new KseIcon(toolKit.createImage(getClass().getResource("images/help.png")));
+        Icon helpImageRollOver = new KseIcon(
                 toolKit.createImage(getClass().getResource("images/help_rollover.png")));
         jqsbHelp = new JQuickStartButton(new HelpAction(kseFrame), res.getString("JQuickStartPane.jqsbHelp.text"),
                                          helpImage, helpImageRollOver,

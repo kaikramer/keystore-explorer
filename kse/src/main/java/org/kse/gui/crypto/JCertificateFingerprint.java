@@ -22,7 +22,7 @@ package org.kse.gui.crypto;
 import java.awt.Container;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
@@ -37,6 +37,7 @@ import org.kse.gui.CursorUtil;
 import org.kse.gui.error.DError;
 
 import net.miginfocom.swing.MigLayout;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Component to view a fingerprint.
@@ -72,7 +73,7 @@ public class JCertificateFingerprint extends JPanel {
         jtfCertificateFingerprint.setToolTipText(
                 res.getString("JCertificateFingerprint.jtfCertificateFingerprint.tooltip"));
 
-        ImageIcon viewIcon = new ImageIcon(getClass().getResource("images/view_cert_fingerprint.png"));
+        Icon viewIcon = new KseIcon(getClass().getResource("images/view_cert_fingerprint.png"));
         jbViewCertificateFingerprint = new JButton(viewIcon);
 
         jbViewCertificateFingerprint.setToolTipText(

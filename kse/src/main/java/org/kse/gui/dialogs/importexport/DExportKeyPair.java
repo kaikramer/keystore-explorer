@@ -400,7 +400,7 @@ public class DExportKeyPair extends JEscDialog {
     // for quick testing
     public static void main(String[] args) throws Exception {
         PasswordQualityConfig pwdQualityConf = new PasswordQualityConfig(false, false, 0);
-        DExportKeyPair dialog = new DExportKeyPair(new javax.swing.JFrame(), "alias (test)", pwdQualityConf);
+        DExportKeyPair dialog = new DExportKeyPair(new JFrame(), "alias (test)", pwdQualityConf);
         DialogViewer.run(dialog);
     }
 }

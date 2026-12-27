@@ -21,12 +21,11 @@ package org.kse.gui.actions;
 
 import java.awt.Toolkit;
 import java.text.MessageFormat;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
 import org.kse.gui.KseFrame;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 import org.kse.utilities.io.AutoReloadWatcher;
@@ -50,7 +49,7 @@ public class CloseAction extends SaveAction {
         putValue(NAME, res.getString("CloseAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("CloseAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/close.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/close.png"))));
     }
 
     /**

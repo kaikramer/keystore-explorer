@@ -408,7 +408,7 @@ public class DViewExtensions extends JResizableDialog implements HyperlinkListen
         var data = Base64.getDecoder().decode(certificate.replace("\n", ""));
         var cert = X509CertUtil.loadCertificates(data)[0];
         var res = ResourceBundle.getBundle("org/kse/gui/dialogs/resources");
-        DViewExtensions dViewExtensions = new DViewExtensions(new javax.swing.JDialog(),
+        DViewExtensions dViewExtensions = new DViewExtensions(new JDialog(),
                 res.getString("DViewCertificate.Extensions.Title"),
                 cert, new KseFrame());
         DialogViewer.run(dViewExtensions);

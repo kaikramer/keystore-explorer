@@ -23,8 +23,6 @@ import java.awt.Toolkit;
 import java.security.PrivateKey;
 import java.security.cert.X509Certificate;
 import java.text.MessageFormat;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
@@ -36,6 +34,7 @@ import org.kse.gui.dialogs.DGetAlias;
 import org.kse.gui.dialogs.importexport.DImportKeyPair;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.AliasUtil;
 import org.kse.utilities.history.HistoryAction;
 import org.kse.utilities.history.KeyStoreHistory;
@@ -60,7 +59,7 @@ public class ImportKeyPairAction extends KeyStoreExplorerAction implements Histo
         putValue(LONG_DESCRIPTION, res.getString("ImportKeyPairAction.statusbar"));
         putValue(NAME, res.getString("ImportKeyPairAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("ImportKeyPairAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/importkeypair.png"))));
     }
 

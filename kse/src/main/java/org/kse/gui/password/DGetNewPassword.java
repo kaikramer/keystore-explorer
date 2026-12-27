@@ -34,6 +34,7 @@ import javax.swing.AbstractAction;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
@@ -250,6 +251,6 @@ public class DGetNewPassword extends JEscDialog {
     public static void main(String[] args) throws Exception {
         KsePreferences ksePreferences = new KsePreferences();
         ksePreferences.setPasswordQualityConfig(new PasswordQualityConfig(false, false, 20));
-        DialogViewer.run(new DGetNewPassword(new javax.swing.JFrame(), "New Password", ksePreferences, true, true));
+        DialogViewer.run(new DGetNewPassword(new JFrame(), "New Password", ksePreferences, true, true));
     }
 }

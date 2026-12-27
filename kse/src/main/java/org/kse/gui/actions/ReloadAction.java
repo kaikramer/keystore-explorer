@@ -42,7 +42,6 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import javax.crypto.SecretKey;
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
@@ -57,6 +56,7 @@ import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
 import org.kse.gui.preferences.PreferencesManager;
 import org.kse.gui.preferences.data.KsePreferences;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.HistoryAction;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
@@ -80,7 +80,7 @@ public class ReloadAction extends KeyStoreExplorerAction implements HistoryActio
         putValue(NAME, res.getString("ReloadAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("ReloadAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/reload.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/reload.png"))));
     }
 
     /**

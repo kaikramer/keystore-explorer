@@ -21,11 +21,10 @@ package org.kse.gui.actions;
 
 import java.awt.Toolkit;
 
-import javax.swing.ImageIcon;
-
 import org.kse.gui.KseFrame;
 import org.kse.gui.error.DError;
 import org.kse.gui.jar.DJarInfo;
+import org.kse.gui.util.KseIcon;
 
 /**
  * Action to display the JARs information dialog.
@@ -45,7 +44,7 @@ public class JarsAction extends KeyStoreExplorerAction {
         putValue(NAME, res.getString("JarsAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("JarsAction.tooltip"));
         putValue(SMALL_ICON,
-                 new ImageIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/jars.png"))));
+                 new KseIcon(Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/jars.png"))));
     }
 
     /**

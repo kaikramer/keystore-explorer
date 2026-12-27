@@ -31,7 +31,7 @@ import java.awt.dnd.DragSourceContext;
 import java.awt.dnd.DragSourceDragEvent;
 import java.awt.image.BufferedImage;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 
 import org.kse.gui.KseFrame;
 
@@ -64,7 +64,7 @@ public class KeyStoreEntryDragGestureListener extends DragSourceAdapter implemen
             return;
         }
 
-        ImageIcon icon = dragEntry.getImage();
+        Icon icon = dragEntry.getImage();
 
         // Draw image as drag cursor
         Toolkit toolkit = Toolkit.getDefaultToolkit();

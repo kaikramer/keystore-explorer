@@ -21,9 +21,8 @@ package org.kse.gui.actions;
 
 import java.awt.Toolkit;
 
-import javax.swing.ImageIcon;
-
 import org.kse.gui.KseFrame;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 
 /**
@@ -44,7 +43,7 @@ public class CloseOthersAction extends CloseAction {
         putValue(LONG_DESCRIPTION, res.getString("CloseOthersAction.statusbar"));
         putValue(NAME, res.getString("CloseOthersAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("CloseOthersAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/closeothers.png"))));
     }
 

@@ -23,7 +23,7 @@ import java.awt.Container;
 import java.util.Date;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -31,6 +31,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import org.kse.gui.CursorUtil;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.StringUtils;
 
 import net.miginfocom.swing.MigLayout;
@@ -76,7 +77,7 @@ public class JDateTime extends JPanel {
         jtfDateTime = new JTextField(18);
         jtfDateTime.setEditable(false);
 
-        ImageIcon editIcon = new ImageIcon(getClass().getResource("images/edit_date_time.png"));
+        Icon editIcon = new KseIcon(getClass().getResource("images/edit_date_time.png"));
         jbEditDateTime = new JButton(editIcon);
         jbEditDateTime.setToolTipText(res.getString("JDateTime.jbEditDateTime.tooltip"));
         jbEditDateTime.addActionListener(evt -> {
@@ -88,7 +89,7 @@ public class JDateTime extends JPanel {
             }
         });
 
-        ImageIcon clearIcon = new ImageIcon(getClass().getResource("images/clear_date_time.png"));
+        Icon clearIcon = new KseIcon(getClass().getResource("images/clear_date_time.png"));
         jbClearDateTime = new JButton(clearIcon);
         jbClearDateTime.setToolTipText(res.getString("JDateTime.jbClearDateTime.tooltip"));
         jbClearDateTime.addActionListener(evt -> {

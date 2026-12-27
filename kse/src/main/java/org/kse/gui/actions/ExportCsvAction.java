@@ -31,8 +31,6 @@ import java.text.DateFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.KeyStroke;
@@ -42,6 +40,7 @@ import org.kse.KSE;
 import org.kse.gui.KseFrame;
 import org.kse.gui.dialogs.DExportCsv;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 
 /**
@@ -64,7 +63,7 @@ public class ExportCsvAction extends KeyStoreExplorerAction {
         putValue(LONG_DESCRIPTION, res.getString("ExportCsvAction.statusbar"));
         putValue(NAME, res.getString("ExportCsvAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("ExportCsvAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/exportcsv.png"))));
     }
 

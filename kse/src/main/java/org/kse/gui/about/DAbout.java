@@ -30,8 +30,6 @@ import java.net.URI;
 import java.net.URL;
 import java.text.MessageFormat;
 import java.util.ResourceBundle;
-
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -44,6 +42,7 @@ import org.kse.gui.LnfUtil;
 import org.kse.gui.PlatformUtil;
 import org.kse.gui.actions.AboutAction;
 import org.kse.gui.ticker.JTicker;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.DialogViewer;
 import org.kse.utilities.net.URLs;
 
@@ -102,7 +101,7 @@ public class DAbout extends JEscDialog {
         jlKSE.setFont(jlKSE.getFont().deriveFont(20f));
         jlKSE.setForeground(KSE_COLOR);
 
-        jlIcon = new JLabel(new ImageIcon(aboutImg));
+        jlIcon = new JLabel(new KseIcon(aboutImg));
 
         jlVersion = new JLabel("Version " + KSE.getApplicationVersion());
         jlLicense = new JLabel(licenseNotice);

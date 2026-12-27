@@ -33,7 +33,6 @@ import java.util.ResourceBundle;
 import javax.swing.AbstractAction;
 import javax.swing.ComboBoxModel;
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -53,6 +52,7 @@ import org.kse.gui.PlatformUtil;
 import org.kse.gui.actions.OpenAction;
 import org.kse.gui.preferences.PreferencesManager;
 import org.kse.gui.preferences.data.KsePreferences;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.DialogViewer;
 import org.kse.utilities.history.KeyStoreHistory;
 
@@ -120,7 +120,7 @@ public class DExamineSsl extends JEscDialog {
         jcbKeyStore.setToolTipText(res.getString("DExamineSsl.jcbKeyStore.tooltip"));
 
         jbLoadKeystore = new JButton();
-        jbLoadKeystore.setIcon(new ImageIcon(getClass().getResource("images/open.png")));
+        jbLoadKeystore.setIcon(new KseIcon(getClass().getResource("images/open.png")));
         jbLoadKeystore.setToolTipText(res.getString("DExamineSsl.jbLoadKeystore.tooltip"));
 
         jbOK = new JButton(res.getString("DExamineSsl.jbOK.text"));
@@ -319,6 +319,6 @@ public class DExamineSsl extends JEscDialog {
 
     // for quick testing
     public static void main(String[] args) throws Exception {
-        DialogViewer.run(new DExamineSsl(new javax.swing.JFrame(), new KseFrame()));
+        DialogViewer.run(new DExamineSsl(new JFrame(), new KseFrame()));
     }
 }

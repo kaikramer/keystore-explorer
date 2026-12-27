@@ -25,8 +25,6 @@ import java.security.PrivateKey;
 import java.security.PublicKey;
 import java.security.cert.X509Certificate;
 import java.security.interfaces.RSAPrivateKey;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import org.kse.crypto.keypair.KeyPairType;
@@ -37,6 +35,7 @@ import org.kse.gui.KseFrame;
 import org.kse.gui.dialogs.sign.DSignMidlet;
 import org.kse.gui.error.DError;
 import org.kse.gui.passwordmanager.Password;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
 
@@ -59,7 +58,7 @@ public class SignMidletAction extends KeyStoreExplorerAction {
         putValue(LONG_DESCRIPTION, res.getString("SignMidletAction.statusbar"));
         putValue(NAME, res.getString("SignMidletAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("SignMidletAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/signmidlet.png"))));
     }
 

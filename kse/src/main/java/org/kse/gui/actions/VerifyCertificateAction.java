@@ -62,8 +62,6 @@ import java.util.Enumeration;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import org.bouncycastle.asn1.DEROctetString;
@@ -95,6 +93,7 @@ import org.kse.gui.dialogs.DVerifyCertificate.VerifyOptions;
 import org.kse.gui.error.DError;
 import org.kse.gui.error.DProblem;
 import org.kse.gui.error.Problem;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.StringUtils;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.rng.RNG;
@@ -118,7 +117,7 @@ public class VerifyCertificateAction extends KeyStoreExplorerAction {
         putValue(LONG_DESCRIPTION, res.getString("VerifyCertificateAction.statusbar"));
         putValue(NAME, res.getString("VerifyCertificateAction.text"));
         putValue(SHORT_DESCRIPTION, res.getString("VerifyCertificateAction.tooltip"));
-        putValue(SMALL_ICON, new ImageIcon(
+        putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/verifycert.png"))));
     }
 

@@ -19,10 +19,12 @@
  */
 package org.kse.gui.crypto;
 
+import org.kse.gui.util.KseIcon;
+
 import java.awt.Component;
 import java.util.ResourceBundle;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JLabel;
 import javax.swing.JTree;
 import javax.swing.tree.DefaultMutableTreeNode;
@@ -58,16 +60,16 @@ public class ProviderTreeCellRend extends DefaultTreeCellRenderer {
         // Get the correct icon for the node
         DefaultMutableTreeNode node = (DefaultMutableTreeNode) value;
 
-        ImageIcon icon = null;
+        Icon icon = null;
 
         if (node.getLevel() == 0) {
             // First level - Root node
-            icon = new ImageIcon(getClass().getResource("images/root_node.png"));
+            icon = new KseIcon(getClass().getResource("images/root_node.png"));
             cell.setToolTipText(res.getString("ProviderTreeCellRend.Root.tooltip"));
 
         } else if (node.getLevel() == 1) {
             // Second level - Provider node; name and version
-            icon = new ImageIcon(getClass().getResource("images/provider_node.png"));
+            icon = new KseIcon(getClass().getResource("images/provider_node.png"));
             cell.setToolTipText(res.getString("ProviderTreeCellRend.Provider.tooltip"));
 
         } else if (node.getLevel() == 2) {
@@ -77,26 +79,26 @@ public class ProviderTreeCellRend extends DefaultTreeCellRenderer {
 
             if (index == 0) {
                 // Provider description node
-                icon = new ImageIcon(getClass().getResource("images/description_node.png"));
+                icon = new KseIcon(getClass().getResource("images/description_node.png"));
                 cell.setToolTipText(res.getString("ProviderTreeCellRend.Description.tooltip"));
             } else if (index == 1) {
                 // Provider class node
-                icon = new ImageIcon(getClass().getResource("images/provider_class_node.png"));
+                icon = new KseIcon(getClass().getResource("images/provider_class_node.png"));
                 cell.setToolTipText(res.getString("ProviderTreeCellRend.ProviderClass.tooltip"));
             } else {
                 // Provider services node
-                icon = new ImageIcon(getClass().getResource("images/services_node.png"));
+                icon = new KseIcon(getClass().getResource("images/services_node.png"));
                 cell.setToolTipText(res.getString("ProviderTreeCellRend.Services.tooltip"));
             }
 
         } else if (node.getLevel() == 3) {
             // Fourth level - Provider service node; list if services
-            icon = new ImageIcon(getClass().getResource("images/service_node.png"));
+            icon = new KseIcon(getClass().getResource("images/service_node.png"));
             cell.setToolTipText(res.getString("ProviderTreeCellRend.Service.tooltip"));
 
         } else if (node.getLevel() == 4) {
             // Fifth level - Service algorithm node; list of service algorithms
-            icon = new ImageIcon(getClass().getResource("images/algorithm_node.png"));
+            icon = new KseIcon(getClass().getResource("images/algorithm_node.png"));
             cell.setToolTipText(res.getString("ProviderTreeCellRend.Algorithm.tooltip"));
 
         } else if (node.getLevel() == 5) {
@@ -106,15 +108,15 @@ public class ProviderTreeCellRend extends DefaultTreeCellRenderer {
 
             if (index == 0) {
                 // Algorithm class node
-                icon = new ImageIcon(getClass().getResource("images/algorithm_class_node.png"));
+                icon = new KseIcon(getClass().getResource("images/algorithm_class_node.png"));
                 cell.setToolTipText(res.getString("ProviderTreeCellRend.AlgorithmClass.tooltip"));
             } else if (node.toString().equals(res.getString("DProviderInfo.AttributesNode.text"))) {
                 // Algorithm attributes node
-                icon = new ImageIcon(getClass().getResource("images/attributes_node.png"));
+                icon = new KseIcon(getClass().getResource("images/attributes_node.png"));
                 cell.setToolTipText(res.getString("ProviderTreeCellRend.Attributes.tooltip"));
             } else {
                 // Algorithm aliases node
-                icon = new ImageIcon(getClass().getResource("images/aliases_node.png"));
+                icon = new KseIcon(getClass().getResource("images/aliases_node.png"));
                 cell.setToolTipText(res.getString("ProviderTreeCellRend.Aliases.tooltip"));
             }
 
@@ -124,11 +126,11 @@ public class ProviderTreeCellRend extends DefaultTreeCellRenderer {
 
             if (parent.toString().equals(res.getString("DProviderInfo.AttributesNode.text"))) {
                 // Algorithm attribute node
-                icon = new ImageIcon(getClass().getResource("images/attribute_node.png"));
+                icon = new KseIcon(getClass().getResource("images/attribute_node.png"));
                 cell.setToolTipText(res.getString("ProviderTreeCellRend.Attribute.tooltip"));
             } else {
                 // Algorithm alias node
-                icon = new ImageIcon(getClass().getResource("images/alias_node.png"));
+                icon = new KseIcon(getClass().getResource("images/alias_node.png"));
                 cell.setToolTipText(res.getString("ProviderTreeCellRend.Alias.tooltip"));
             }
         }

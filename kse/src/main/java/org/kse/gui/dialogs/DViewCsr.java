@@ -33,8 +33,6 @@ import java.security.KeyPairGenerator;
 import java.security.PublicKey;
 import java.text.MessageFormat;
 import java.util.ResourceBundle;
-
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -63,6 +61,7 @@ import org.kse.gui.components.JEscDialog;
 import org.kse.gui.crypto.JDistinguishedName;
 import org.kse.gui.dialogs.extensions.DViewExtensions;
 import org.kse.gui.error.DError;
+import org.kse.gui.util.KseIcon;
 import org.kse.utilities.DialogViewer;
 import org.kse.utilities.asn1.Asn1Exception;
 
@@ -150,7 +149,7 @@ public class DViewCsr extends JEscDialog {
 
         jbViewPublicKeyDetails = new JButton();
         jbViewPublicKeyDetails.setToolTipText(res.getString("DViewCsr.jbViewPublicKeyDetails.tooltip"));
-        jbViewPublicKeyDetails.setIcon(new ImageIcon(
+        jbViewPublicKeyDetails.setIcon(new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/viewpubkey.png"))));
 
         jlSignatureAlgorithm = new JLabel(res.getString("DViewCsr.jlSignatureAlgorithm.text"));
@@ -460,7 +459,7 @@ public class DViewCsr extends JEscDialog {
         PKCS10CertificationRequest csr = csrBuilder.build(
                 new JcaContentSignerBuilder("SHA256withRSA").setProvider(KSE.BC).build(keyPair.getPrivate()));
 
-        DViewCsr dialog = new DViewCsr(new javax.swing.JFrame(), "Title", csr);
+        DViewCsr dialog = new DViewCsr(new JFrame(), "Title", csr);
         DialogViewer.run(dialog);
     }
 }
