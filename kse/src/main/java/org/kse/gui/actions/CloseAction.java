@@ -20,11 +20,18 @@
 package org.kse.gui.actions;
 
 import java.awt.Toolkit;
+import java.security.AuthProvider;
+import java.security.Provider;
+import java.security.ProviderException;
 import java.text.MessageFormat;
+
+import javax.security.auth.login.LoginException;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 
+import org.kse.crypto.keystore.KeyStoreType;
 import org.kse.gui.KseFrame;
+import org.kse.gui.error.DError;
 import org.kse.gui.util.KseIcon;
 import org.kse.utilities.history.KeyStoreHistory;
 import org.kse.utilities.history.KeyStoreState;
@@ -110,7 +117,31 @@ public class CloseAction extends SaveAction {
         kseFrame.removeKeyStore(currentState.getKeyStore());
         kseFrame.updateControls(true);
 
+        if (currentState.getType() == KeyStoreType.PKCS11) {
+            logoutFromPkcs11Token(history);
+        }
+
         return true;
+    }
+
+    private void logoutFromPkcs11Token(KeyStoreHistory closedHistory) {
+        AuthProvider provider = (AuthProvider) closedHistory.getExplicitProvider();
+
+        // The login is kept if the same provider is still used by another open KeyStore.
+        for (KeyStoreHistory history : kseFrame.getKeyStoreHistories()) {
+            Provider otherProvider = history.getExplicitProvider();
+            if (otherProvider != null && otherProvider.getName().equals(provider.getName())) {
+                return;
+            }
+        }
+
+        try {
+            // Log out from the token, so that the PIN is required again when the KeyStore is re-opened.
+            provider.logout();
+        } catch (LoginException | ProviderException ex) {
+            // e.g. the token has already been removed
+            DError.displayError(frame, ex);
+        }
     }
 
     private boolean needSave(KeyStoreState state) {
