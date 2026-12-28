@@ -19,28 +19,40 @@
  */
 package org.kse.gui.util;
 
+import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.util.ScaledImageIcon;
 
+import javax.swing.GrayFilter;
+import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import java.awt.Image;
 import java.net.URL;
 
-public class KseIcon extends ScaledImageIcon {
+public class KseIcon extends ScaledImageIcon implements FlatLaf.DisabledIconProvider {
+
+    private final Icon disabledIcon;
 
     public KseIcon(URL url) {
-        super(new ImageIcon(url));
+        this(new ImageIcon(url));
     }
 
     public KseIcon(Image image) {
-        super(new ImageIcon(image));
+        this(new ImageIcon(image));
     }
 
     public KseIcon(ImageIcon imageIcon) {
         super(imageIcon);
+        disabledIcon = new ScaledImageIcon(new ImageIcon(GrayFilter.createDisabledImage(imageIcon.getImage())));
     }
 
     public KseIcon(ImageIcon imageIcon, int iconWidth, int iconHeight) {
         super(imageIcon, iconWidth, iconHeight);
+        disabledIcon = new ScaledImageIcon(new ImageIcon(GrayFilter.createDisabledImage(imageIcon.getImage())), iconWidth, iconHeight);
+    }
+
+    @Override
+    public Icon getDisabledIcon() {
+        return disabledIcon;
     }
 
 }
