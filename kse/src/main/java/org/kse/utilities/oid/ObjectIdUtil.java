@@ -1869,6 +1869,12 @@ public class ObjectIdUtil {
         oidToNameMapping.put("1.3.6.1.4.1.3576.8", "EciaEdifact");
         oidToNameMapping.put("1.3.6.1.4.1.3576.9", "EciaNonEdi");
         oidToNameMapping.put("1.3.6.1.4.1.40869.1.1.22.3", "TWCA EV policy");
+        oidToNameMapping.put("1.3.6.1.4.1.41482.3.3", "YubicoPivFirmwareVersion");
+        oidToNameMapping.put("1.3.6.1.4.1.41482.3.7", "YubicoPivSerialNumber");
+        oidToNameMapping.put("1.3.6.1.4.1.41482.3.8", "YubicoPivPinTouchPolicy");
+        oidToNameMapping.put("1.3.6.1.4.1.41482.3.9", "YubicoPivFormFactor");
+        oidToNameMapping.put("1.3.6.1.4.1.41482.3.10", "YubicoPivFipsCertified");
+        oidToNameMapping.put("1.3.6.1.4.1.41482.3.11", "YubicoPivCspnCertified");
         oidToNameMapping.put("1.3.6.1.4.1.4146", "Globalsign");
         oidToNameMapping.put("1.3.6.1.4.1.4146.1", "GlobalsignPolicy");
         oidToNameMapping.put("1.3.6.1.4.1.4146.1.1", "GlobalSign EV policy");

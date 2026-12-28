@@ -365,6 +365,17 @@ public enum X509ExtensionType {
     APPLE_INSTALLER_SIGNING("1.2.840.113635.100.6.1.14", "AppleInstallerPackageSigning"),
     APPLE_DEV_PROGRAM("1.2.840.113635.100.6.2.6", "AppleDevProgram"),
 
+    // ////////////////////////////////
+    // Yubico PIV attestation, see: https://developers.yubico.com/PIV/Introduction/PIV_attestation.html
+    // ////////////////////////////////
+
+    YUBICO_PIV_FIRMWARE_VERSION("1.3.6.1.4.1.41482.3.3", "YubicoPivFirmwareVersion"),
+    YUBICO_PIV_SERIAL_NUMBER("1.3.6.1.4.1.41482.3.7", "YubicoPivSerialNumber"),
+    YUBICO_PIV_PIN_TOUCH_POLICY("1.3.6.1.4.1.41482.3.8", "YubicoPivPinTouchPolicy"),
+    YUBICO_PIV_FORM_FACTOR("1.3.6.1.4.1.41482.3.9", "YubicoPivFormFactor"),
+    YUBICO_PIV_FIPS_CERTIFIED("1.3.6.1.4.1.41482.3.10", "YubicoPivFipsCertified"),
+    YUBICO_PIV_CSPN_CERTIFIED("1.3.6.1.4.1.41482.3.11", "YubicoPivCspnCertified"),
+
     // for letting the user add an arbitrary extension
     CUSTOM("0", "custom"),
 

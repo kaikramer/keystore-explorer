@@ -330,6 +330,14 @@ public class X509Ext {
             return getVeriSignNonVerified(octets);
         case GO_CT_SCTS:
             return getSCTs(octets);
+        case YUBICO_PIV_FIRMWARE_VERSION:
+            return getYubicoPivFirmwareVersionStringValue(octets);
+        case YUBICO_PIV_SERIAL_NUMBER:
+            return getYubicoPivSerialNumberStringValue(octets);
+        case YUBICO_PIV_PIN_TOUCH_POLICY:
+            return getYubicoPivPinTouchPolicyStringValue(octets);
+        case YUBICO_PIV_FORM_FACTOR:
+            return getYubicoPivFormFactorStringValue(octets);
         default:
             // X509Extension not recognized or means to output it not defined - just dump out hex and clear text
             return HexUtil.getHexClearDump(octets);
@@ -2722,6 +2730,117 @@ public class X509Ext {
         sb.append(NEWLINE);
 
         return sb.toString();
+    }
+
+    // The Yubico PIV attestation extensions (except for the serial number) contain raw bytes instead of ASN.1
+
+    private static String getYubicoPivFirmwareVersionStringValue(byte[] octets) throws IOException {
+        if (octets.length != 3) {
+            return HexUtil.getHexClearDump(octets);
+        }
+
+        String version = (octets[0] & 0xff) + "." + (octets[1] & 0xff) + "." + (octets[2] & 0xff);
+
+        return MessageFormat.format(res.getString("YubicoPivFirmwareVersion.Value"), version);
+    }
+
+    private static String getYubicoPivSerialNumberStringValue(byte[] octets) {
+        BigInteger serialNumber = ASN1Integer.getInstance(octets).getValue();
+
+        // pass as string to avoid locale specific digit grouping
+        return MessageFormat.format(res.getString("YubicoPivSerialNumber.Value"), serialNumber.toString());
+    }
+
+    private static String getYubicoPivPinTouchPolicyStringValue(byte[] octets) throws IOException {
+        if (octets.length != 2) {
+            return HexUtil.getHexClearDump(octets);
+        }
+
+        String pinPolicy;
+        switch (octets[0]) {
+        case 1:
+            pinPolicy = res.getString("YubicoPivPolicy.Never");
+            break;
+        case 2:
+            pinPolicy = res.getString("YubicoPivPolicy.OncePerSession");
+            break;
+        case 3:
+            pinPolicy = res.getString("YubicoPivPolicy.Always");
+            break;
+        case 4:
+            pinPolicy = res.getString("YubicoPivPolicy.MatchOnce");
+            break;
+        case 5:
+            pinPolicy = res.getString("YubicoPivPolicy.MatchAlways");
+            break;
+        default:
+            pinPolicy = getYubicoPivUnknownValue(octets[0]);
+        }
+
+        String touchPolicy;
+        switch (octets[1]) {
+        case 1:
+            touchPolicy = res.getString("YubicoPivPolicy.Never");
+            break;
+        case 2:
+            touchPolicy = res.getString("YubicoPivPolicy.Always");
+            break;
+        case 3:
+            touchPolicy = res.getString("YubicoPivPolicy.Cached");
+            break;
+        default:
+            touchPolicy = getYubicoPivUnknownValue(octets[1]);
+        }
+
+        return MessageFormat.format(res.getString("YubicoPivPinTouchPolicy.Pin"), pinPolicy) + NEWLINE
+                + MessageFormat.format(res.getString("YubicoPivPinTouchPolicy.Touch"), touchPolicy);
+    }
+
+    private static String getYubicoPivFormFactorStringValue(byte[] octets) throws IOException {
+        if (octets.length != 1) {
+            return HexUtil.getHexClearDump(octets);
+        }
+
+        // the most significant bit marks FIPS devices
+        boolean fips = (octets[0] & 0x80) != 0;
+
+        String formFactor;
+        switch (octets[0] & 0x7f) {
+        case 1:
+            formFactor = res.getString("YubicoPivFormFactor.UsbAKeychain");
+            break;
+        case 2:
+            formFactor = res.getString("YubicoPivFormFactor.UsbANano");
+            break;
+        case 3:
+            formFactor = res.getString("YubicoPivFormFactor.UsbCKeychain");
+            break;
+        case 4:
+            formFactor = res.getString("YubicoPivFormFactor.UsbCNano");
+            break;
+        case 5:
+            formFactor = res.getString("YubicoPivFormFactor.LightningUsbC");
+            break;
+        case 6:
+            formFactor = res.getString("YubicoPivFormFactor.UsbABio");
+            break;
+        case 7:
+            formFactor = res.getString("YubicoPivFormFactor.UsbCBio");
+            break;
+        default:
+            formFactor = getYubicoPivUnknownValue(octets[0]);
+            fips = false;
+        }
+
+        if (fips) {
+            formFactor = MessageFormat.format(res.getString("YubicoPivFormFactor.Fips"), formFactor);
+        }
+
+        return MessageFormat.format(res.getString("YubicoPivFormFactor.Value"), formFactor);
+    }
+
+    private static String getYubicoPivUnknownValue(byte value) {
+        return MessageFormat.format(res.getString("YubicoPivUnknownValue"), String.format("%02X", value & 0xff));
     }
 
     private static String getSMIMECapabilitiesStringValue(byte[] octets) throws IOException {

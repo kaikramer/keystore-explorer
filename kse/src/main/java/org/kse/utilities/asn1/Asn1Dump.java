@@ -62,6 +62,7 @@ import org.bouncycastle.asn1.DERUTF8String;
 import org.bouncycastle.asn1.DERUniversalString;
 import org.bouncycastle.asn1.DERVisibleString;
 import org.kse.crypto.x509.X509Ext;
+import org.kse.crypto.x509.X509ExtensionType;
 import org.kse.utilities.io.HexUtil;
 import org.kse.utilities.io.IndentSequence;
 import org.kse.utilities.oid.ObjectIdUtil;
@@ -137,9 +138,30 @@ public class Asn1Dump {
             ASN1OctetString octetString = ASN1OctetString.getInstance(extension.getValue());
             byte[] octets = octetString.getOctets();
 
-            return dump(octets);
+            try {
+                return dump(octets);
+            } catch (Asn1Exception ex) {
+                // some extensions contain raw bytes instead of ASN.1, so show them as plain octet string
+                if (isRawValueExtension(extension)) {
+                    return dump(octetString);
+                }
+                throw ex;
+            }
         } catch (IOException ex) {
             throw new Asn1Exception(res.getString("NoAsn1DumpObject.exception.message"), ex);
+        }
+    }
+
+    private boolean isRawValueExtension(X509Ext extension) {
+        switch (X509ExtensionType.resolveOid(extension.getOid().getId())) {
+        case YUBICO_PIV_FIRMWARE_VERSION:
+        case YUBICO_PIV_PIN_TOUCH_POLICY:
+        case YUBICO_PIV_FORM_FACTOR:
+        case YUBICO_PIV_FIPS_CERTIFIED:
+        case YUBICO_PIV_CSPN_CERTIFIED:
+            return true;
+        default:
+            return false;
         }
     }
 
