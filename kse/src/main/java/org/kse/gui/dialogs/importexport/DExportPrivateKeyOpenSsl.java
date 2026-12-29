@@ -125,7 +125,6 @@ public class DExportPrivateKeyOpenSsl extends JEscDialog {
         jcbPbeAlg = new JComboBox<>();
         populatePbeAlgs();
         jcbPbeAlg.setToolTipText(res.getString("DExportPrivateKeyOpenSsl.jcbPbeAlg.tooltip"));
-        jcbPbeAlg.setSelectedIndex(0);
 
         jlPassword = new JLabel(res.getString("DExportPrivateKeyOpenSsl.jlPassword.text"));
 
@@ -343,7 +342,7 @@ public class DExportPrivateKeyOpenSsl extends JEscDialog {
             jcbPbeAlg.addItem(pbeAlg);
         }
 
-        jcbPbeAlg.setSelectedIndex(0);
+        jcbPbeAlg.setSelectedItem(OpenSslPbeType.AES_256BIT_CBC);
     }
 
     private void browsePressed() {
