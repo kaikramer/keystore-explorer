@@ -278,7 +278,11 @@ public class KeyStoreTableModel extends ToolTipTableModel {
             if (iLastModifiedColumn > 0) {
                 // Modified date column - only applies to non-PKCS #11/#12 KeyStores
                 if (!keyStore.getType().equals(KeyStoreType.PKCS12.jce()) &&
-                    !keyStore.getType().equals(KeyStoreType.PKCS11.jce())) {
+                    !keyStore.getType().equals(KeyStoreType.PKCS11.jce()) &&
+                    !keyStore.getType().equals(KeyStoreType.MS_CAPI_ROOT_LOCALMACHINE.jce()) &&
+                    !keyStore.getType().equals(KeyStoreType.MS_CAPI_ROOT_CURRENTUSER.jce()) &&
+                    !keyStore.getType().equals(KeyStoreType.MS_CAPI_PERSONAL_LOCALMACHINE.jce()) &&
+                    !keyStore.getType().equals(KeyStoreType.MS_CAPI_PERSONAL_CURRENTUSER.jce())) {
                     data[i][iLastModifiedColumn] = keyStore.getCreationDate(alias);
                 } else {
                     data[i][iLastModifiedColumn] = null;

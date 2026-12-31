@@ -150,8 +150,10 @@ import org.kse.gui.actions.OpenAppleKeychainAction;
 import org.kse.gui.actions.OpenCaCertificatesAction;
 import org.kse.gui.actions.OpenDefaultAction;
 import org.kse.gui.actions.OpenPkcs11Action;
-import org.kse.gui.actions.OpenWindowsMyAction;
-import org.kse.gui.actions.OpenWindowsRootAction;
+import org.kse.gui.actions.OpenWindowsMyCurrentUserAction;
+import org.kse.gui.actions.OpenWindowsMyLocalMachineAction;
+import org.kse.gui.actions.OpenWindowsRootCurrentUserAction;
+import org.kse.gui.actions.OpenWindowsRootLocalMachineAction;
 import org.kse.gui.actions.PasteAction;
 import org.kse.gui.actions.PreferencesAction;
 import org.kse.gui.actions.PropertiesAction;
@@ -246,8 +248,10 @@ public final class KseFrame implements StatusBar {
     private JMenuItem jmiOpenCaCertificatesKeyStore;
     private JMenuItem jmiOpenPkcs11KeyStore;
     private JMenuItem jmiAppleKeychainKeyStore;
-    private JMenuItem jmiOpenWindowsMyKeyStore;
-    private JMenuItem jmiOpenWindowsRootKeyStore;
+    private JMenuItem jmiOpenWindowsMyCurrentUserKeyStore;
+    private JMenuItem jmiOpenWindowsMyLocalMachineKeyStore;
+    private JMenuItem jmiOpenWindowsRootCurrentUserKeyStore;
+    private JMenuItem jmiOpenWindowsRootLocalMachineKeyStore;
     private JMenuItem jmiClose;
     private JMenuItem jmiCloseAll;
     private JMenuItem jmiSave;
@@ -485,8 +489,10 @@ public final class KseFrame implements StatusBar {
     private final OpenCaCertificatesAction openCaCertificatesKeyStoreAction = new OpenCaCertificatesAction(this);
     private final OpenPkcs11Action openPkcs11KeyStoreAction = new OpenPkcs11Action(this);
     private final OpenAppleKeychainAction openAppleKeychainAction = new OpenAppleKeychainAction(this);
-    private final OpenWindowsMyAction openWindowsMyAction = new OpenWindowsMyAction(this);
-    private final OpenWindowsRootAction openWindowsRootAction = new OpenWindowsRootAction(this);
+    private final OpenWindowsMyCurrentUserAction openWindowsMyCurrentUserAction = new OpenWindowsMyCurrentUserAction(this);
+    private final OpenWindowsMyLocalMachineAction openWindowsMyLoalMachineAction = new OpenWindowsMyLocalMachineAction(this);
+    private final OpenWindowsRootCurrentUserAction openWindowsRootCurrentUserAction = new OpenWindowsRootCurrentUserAction(this);
+    private final OpenWindowsRootLocalMachineAction openWindowsRootLocalMachineAction = new OpenWindowsRootLocalMachineAction(this);
     private final ReloadAction reloadAction = new ReloadAction(this);
     private final SaveAction saveAction = new SaveAction(this);
     private final SaveAsAction saveAsAction = new SaveAsAction(this);
@@ -761,23 +767,37 @@ public final class KseFrame implements StatusBar {
                                    (String) openPkcs11KeyStoreAction.getValue(Action.LONG_DESCRIPTION), this);
         jmOpenSpecial.add(jmiOpenPkcs11KeyStore);
 
-        jmiOpenWindowsMyKeyStore = new JMenuItem(openWindowsMyAction);
-        PlatformUtil.setMnemonic(jmiOpenWindowsMyKeyStore,
-                                 res.getString("KseFrame.jmiOpenWindowsMyKeyStore.mnemonic").charAt(0));
-        jmiOpenWindowsMyKeyStore.setToolTipText(null);
-        new StatusBarChangeHandler(jmiOpenWindowsMyKeyStore, (String) openWindowsMyAction.getValue(Action.LONG_DESCRIPTION),
+        jmiOpenWindowsMyCurrentUserKeyStore = new JMenuItem(openWindowsMyCurrentUserAction);
+        PlatformUtil.setMnemonic(jmiOpenWindowsMyCurrentUserKeyStore,
+                                 res.getString("KseFrame.jmiOpenWindowsMyCurrentUserKeyStore.mnemonic").charAt(0));
+        jmiOpenWindowsMyCurrentUserKeyStore.setToolTipText(null);
+        new StatusBarChangeHandler(jmiOpenWindowsMyCurrentUserKeyStore, (String) openWindowsMyCurrentUserAction.getValue(Action.LONG_DESCRIPTION),
                                    this);
+        jmiOpenWindowsMyLocalMachineKeyStore = new JMenuItem(openWindowsMyLoalMachineAction);
+        PlatformUtil.setMnemonic(jmiOpenWindowsMyLocalMachineKeyStore,
+                res.getString("KseFrame.jmiOpenWindowsMyLocalMachineKeyStore.mnemonic").charAt(0));
+        jmiOpenWindowsMyLocalMachineKeyStore.setToolTipText(null);
+        new StatusBarChangeHandler(jmiOpenWindowsMyLocalMachineKeyStore, (String) openWindowsMyLoalMachineAction.getValue(Action.LONG_DESCRIPTION),
+                this);
 
-        jmiOpenWindowsRootKeyStore = new JMenuItem(openWindowsRootAction);
-        PlatformUtil.setMnemonic(jmiOpenWindowsRootKeyStore,
-                                 res.getString("KseFrame.jmiOpenWindowsRootKeyStore.mnemonic").charAt(0));
-        jmiOpenWindowsRootKeyStore.setToolTipText(null);
-        new StatusBarChangeHandler(jmiOpenWindowsRootKeyStore, (String) openWindowsRootAction.getValue(Action.LONG_DESCRIPTION),
+        jmiOpenWindowsRootCurrentUserKeyStore = new JMenuItem(openWindowsRootCurrentUserAction);
+        PlatformUtil.setMnemonic(jmiOpenWindowsRootCurrentUserKeyStore,
+                                 res.getString("KseFrame.jmiOpenWindowsRootCurrentUserKeyStore.mnemonic").charAt(0));
+        jmiOpenWindowsRootCurrentUserKeyStore.setToolTipText(null);
+        new StatusBarChangeHandler(jmiOpenWindowsRootCurrentUserKeyStore, (String) openWindowsRootCurrentUserAction.getValue(Action.LONG_DESCRIPTION),
                                    this);
+        jmiOpenWindowsRootLocalMachineKeyStore = new JMenuItem(openWindowsRootLocalMachineAction);
+        PlatformUtil.setMnemonic(jmiOpenWindowsRootLocalMachineKeyStore,
+                res.getString("KseFrame.jmiOpenWindowsRootLocalMachineKeyStore.mnemonic").charAt(0));
+        jmiOpenWindowsRootLocalMachineKeyStore.setToolTipText(null);
+        new StatusBarChangeHandler(jmiOpenWindowsRootLocalMachineKeyStore, (String) openWindowsRootLocalMachineAction.getValue(Action.LONG_DESCRIPTION),
+                this);
         // show menu item for MSCAPI Windows-MY and Windows-ROOT only on Windows
         if (OperatingSystem.isWindows()) {
-            jmOpenSpecial.add(jmiOpenWindowsMyKeyStore);
-            jmOpenSpecial.add(jmiOpenWindowsRootKeyStore);
+            jmOpenSpecial.add(jmiOpenWindowsMyCurrentUserKeyStore);
+            jmOpenSpecial.add(jmiOpenWindowsMyLocalMachineKeyStore);
+            jmOpenSpecial.add(jmiOpenWindowsRootCurrentUserKeyStore);
+            jmOpenSpecial.add(jmiOpenWindowsRootLocalMachineKeyStore);
         }
 
         jmiAppleKeychainKeyStore = new JMenuItem(openAppleKeychainAction);
@@ -3273,7 +3293,7 @@ public final class KseFrame implements StatusBar {
         }
 
         // Special restrictions for MSCAPI and PKCS#11 type
-        if (type == KeyStoreType.MS_CAPI_PERSONAL || type == KeyStoreType.MS_CAPI_ROOT || type == KeyStoreType.PKCS11) {
+        if (type == KeyStoreType.MS_CAPI_PERSONAL_CURRENTUSER || type == KeyStoreType.MS_CAPI_ROOT_CURRENTUSER || type == KeyStoreType.MS_CAPI_ROOT_LOCALMACHINE || type == KeyStoreType.PKCS11) {
 
             keyPairPrivateKeyDetailsAction.setEnabled(false);
             keyDetailsAction.setEnabled(false);

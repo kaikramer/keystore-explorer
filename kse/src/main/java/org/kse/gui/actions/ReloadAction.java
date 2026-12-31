@@ -21,8 +21,10 @@
 package org.kse.gui.actions;
 
 import static org.kse.crypto.keystore.KeyStoreType.KEYCHAIN;
-import static org.kse.crypto.keystore.KeyStoreType.MS_CAPI_PERSONAL;
-import static org.kse.crypto.keystore.KeyStoreType.MS_CAPI_ROOT;
+import static org.kse.crypto.keystore.KeyStoreType.MS_CAPI_PERSONAL_CURRENTUSER;
+import static org.kse.crypto.keystore.KeyStoreType.MS_CAPI_PERSONAL_LOCALMACHINE;
+import static org.kse.crypto.keystore.KeyStoreType.MS_CAPI_ROOT_CURRENTUSER;
+import static org.kse.crypto.keystore.KeyStoreType.MS_CAPI_ROOT_LOCALMACHINE;
 import static org.kse.crypto.keystore.KeyStoreType.PKCS11;
 
 import java.awt.Toolkit;
@@ -202,10 +204,14 @@ public class ReloadAction extends KeyStoreExplorerAction implements HistoryActio
 
             KeyStoreState currentState = history.getCurrentState();
             KeyStoreType keyStoreType = currentState.getType();
-            if (keyStoreType == MS_CAPI_PERSONAL) {
-                keyStore = KeyStoreUtil.loadMsCapiStore(MsCapiStoreType.PERSONAL);
-            } else if (keyStoreType == MS_CAPI_ROOT) {
-                keyStore = KeyStoreUtil.loadMsCapiStore(MsCapiStoreType.ROOT);
+            if (keyStoreType == MS_CAPI_PERSONAL_CURRENTUSER) {
+                keyStore = KeyStoreUtil.loadMsCapiStore(MsCapiStoreType.PERSONAL_CURRENTUSER);
+            } else if (keyStoreType == MS_CAPI_PERSONAL_LOCALMACHINE) {
+                keyStore = KeyStoreUtil.loadMsCapiStore(MsCapiStoreType.PERSONAL_LOCALMACHINE);
+            } else if (keyStoreType == MS_CAPI_ROOT_CURRENTUSER) {
+                keyStore = KeyStoreUtil.loadMsCapiStore(MsCapiStoreType.ROOT_CURRENTUSER);
+            } else if (keyStoreType == MS_CAPI_ROOT_LOCALMACHINE) {
+                keyStore = KeyStoreUtil.loadMsCapiStore(MsCapiStoreType.ROOT_LOCALMACHINE);
             } else if (keyStoreType == KEYCHAIN) {
                 keyStore = KeyStoreUtil.loadAppleKeychain();
             } else if (keyStoreType == PKCS11) {

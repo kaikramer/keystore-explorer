@@ -19,14 +19,22 @@
  */
 package org.kse;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Path;
-
 import org.kse.crypto.CryptoException;
+import org.kse.crypto.keystore.KeyStoreType;
 import org.kse.crypto.keystore.KeyStoreUtil;
 import org.kse.crypto.keystore.KseKeyStore;
 import org.kse.crypto.keystore.MsCapiStoreType;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.cert.CertificateException;
+import java.util.Enumeration;
+
+import static org.kse.KSE.BC;
 
 /**
  * Singleton that maintains authority certificates KeyStores.
@@ -81,7 +89,7 @@ public class AuthorityCertificates {
      */
     public static File getDefaultCaCertificatesLocation() {
         String javaInstallDir = System.getProperty("java.home");
-        File cacertsFile = Path.of(javaInstallDir, "lib",  "security", "cacerts").toFile();
+        File cacertsFile = Path.of(javaInstallDir, "lib", "security", "cacerts").toFile();
         try {
             return cacertsFile.getCanonicalFile();
         } catch (IOException e) {
@@ -97,10 +105,26 @@ public class AuthorityCertificates {
      * @throws CryptoException If a problem occurred getting the KeyStore
      */
     public KseKeyStore getWindowsTrustedRootCertificates() throws CryptoException {
-        if (windowsTrustedRootCertificates == null) {
-            windowsTrustedRootCertificates = KeyStoreUtil.loadMsCapiStore(MsCapiStoreType.ROOT);
+        try {
+            if (windowsTrustedRootCertificates == null) {
+                KeyStore keyStore = KeyStore.getInstance(KeyStoreType.PKCS12.jce(), BC);
+                keyStore.load(null);
+                windowsTrustedRootCertificates = new KseKeyStore(keyStore);
+                copyEntries(KeyStoreUtil.loadMsCapiStore(MsCapiStoreType.ROOT_CURRENTUSER), " ### user", windowsTrustedRootCertificates);
+                copyEntries(KeyStoreUtil.loadMsCapiStore(MsCapiStoreType.ROOT_LOCALMACHINE), " ### machine", windowsTrustedRootCertificates);
+            }
+            return windowsTrustedRootCertificates;
+        } catch (KeyStoreException | IOException | NoSuchAlgorithmException | CertificateException e) {
+            throw new CryptoException(e);
         }
-
-        return windowsTrustedRootCertificates;
     }
+
+    private static void copyEntries(KseKeyStore source, String aliasSuffix, KseKeyStore target) throws KeyStoreException {
+        Enumeration<String> aliases = source.aliases();
+        while (aliases.hasMoreElements()) {
+            String alias = aliases.nextElement();
+            target.setCertificateEntry(alias + aliasSuffix, source.getCertificate(alias));
+        }
+    }
+
 }

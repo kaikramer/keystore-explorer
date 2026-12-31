@@ -49,8 +49,10 @@ public enum KeyStoreType {
     BKS("BKS", "KeyStoreType.Bks", true, true, BKS_KS, SecretKeyType.SECRET_KEY_ALL, PasswordType.PASSWORD_ALL),
     UBER("UBER", "KeyStoreType.Uber", true, true, UBER_KS, SecretKeyType.SECRET_KEY_ALL, PasswordType.PASSWORD_ALL),
     KEYCHAIN("KeychainStore", "KeyStoreType.AppleKeyChain", false, false, null),
-    MS_CAPI_PERSONAL("Windows-MY", "KeyStoreType.MscapiPersonalCerts", false, true, null),
-    MS_CAPI_ROOT("Windows-ROOT", "KeyStoreType.MscapiRootCerts", false, true, null),
+    MS_CAPI_PERSONAL_CURRENTUSER("Windows-MY-CURRENTUSER", "KeyStoreType.MscapiPersonalCurrentUserCerts", false, true, null),
+    MS_CAPI_PERSONAL_LOCALMACHINE("Windows-MY-LOCALMACHINE", "KeyStoreType.MscapiPersonalLocalMachineCerts", false, true, null),
+    MS_CAPI_ROOT_CURRENTUSER("Windows-ROOT-CURRENTUSER", "KeyStoreType.MscapiRootCurrentUserCerts", false, true, null),
+    MS_CAPI_ROOT_LOCALMACHINE("Windows-ROOT-LOCALMACHINE", "KeyStoreType.MscapiRootLocalMachineCerts", false, true, null),
     PKCS11("PKCS11", "KeyStoreType.Pkcs11", false, true, null),
     BCFKS("BCFKS", "KeyStoreType.Bcfks", true, true, BCFKS_KS, SecretKeyType.SECRET_KEY_BCFKS, PasswordType.PASSWORD_BCFKS),
     PEM("PEM", "KeyStoreType.Pem", true, true, PEM_KS),
@@ -143,7 +145,7 @@ public enum KeyStoreType {
      * @return True if it has, false otherwise
      */
     public boolean hasEntryPasswords() {
-        return this != PKCS11 && this != MS_CAPI_PERSONAL && this != MS_CAPI_ROOT;
+        return this != PKCS11 && this != MS_CAPI_PERSONAL_CURRENTUSER && this != MS_CAPI_ROOT_CURRENTUSER && this != MS_CAPI_ROOT_LOCALMACHINE;
     }
 
     /**
@@ -170,7 +172,7 @@ public enum KeyStoreType {
      * @return True if private keys are exportable, false otherwise
      */
     public boolean hasExportablePrivateKeys() {
-        return this != PKCS11 && this != MS_CAPI_PERSONAL && this != MS_CAPI_ROOT;
+        return this != PKCS11 && this != MS_CAPI_PERSONAL_CURRENTUSER && this != MS_CAPI_ROOT_CURRENTUSER && this != MS_CAPI_ROOT_LOCALMACHINE;
     }
 
     /**

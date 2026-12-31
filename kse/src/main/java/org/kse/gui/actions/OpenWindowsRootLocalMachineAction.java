@@ -20,35 +20,35 @@
 
 package org.kse.gui.actions;
 
-import java.awt.Toolkit;
-import java.awt.event.InputEvent;
-import javax.swing.KeyStroke;
-
 import org.kse.crypto.keystore.MsCapiStoreType;
 import org.kse.gui.KseFrame;
 import org.kse.gui.util.KseIcon;
 
-/**
- * Action to open the Windows-MY (current user) MS CAPI KeyStore.
- */
-public class OpenWindowsMyAction extends OpenMsCapiAction {
+import javax.swing.KeyStroke;
+import java.awt.Toolkit;
+import java.awt.event.InputEvent;
 
-    private static final long serialVersionUID = 4500198622332006939L;
+/**
+ * Action to open the Windows-ROOT-LOCALMACHINE MS CAPI KeyStore.
+ */
+public class OpenWindowsRootLocalMachineAction extends OpenMsCapiAction {
+
+    private static final long serialVersionUID = 6882688871748505860L;
 
     /**
      * Construct action.
      *
      * @param kseFrame KeyStore Explorer frame
      */
-    public OpenWindowsMyAction(KseFrame kseFrame) {
-        super(kseFrame, MsCapiStoreType.PERSONAL, "OpenWindowsMyAction.TabTitle");
+    public OpenWindowsRootLocalMachineAction(KseFrame kseFrame) {
+        super(kseFrame, MsCapiStoreType.ROOT_LOCALMACHINE, "OpenWindowsRootLocalMachineAction.TabTitle");
 
-        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke('M',
+        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke('L',
                                                          Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx() +
                                                          InputEvent.SHIFT_DOWN_MASK));
-        putValue(LONG_DESCRIPTION, res.getString("OpenWindowsMyAction.statusbar"));
-        putValue(NAME, res.getString("OpenWindowsMyAction.text"));
-        putValue(SHORT_DESCRIPTION, res.getString("OpenWindowsMyAction.tooltip"));
+        putValue(LONG_DESCRIPTION, res.getString("OpenWindowsRootLocalMachineAction.statusbar"));
+        putValue(NAME, res.getString("OpenWindowsRootLocalMachineAction.text"));
+        putValue(SHORT_DESCRIPTION, res.getString("OpenWindowsRootLocalMachineAction.tooltip"));
         putValue(SMALL_ICON, new KseIcon(
                 Toolkit.getDefaultToolkit().createImage(getClass().getResource("images/openmscapi.png"))));
     }
