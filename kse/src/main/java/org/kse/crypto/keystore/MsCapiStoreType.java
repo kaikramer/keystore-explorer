@@ -24,13 +24,17 @@ package org.kse.crypto.keystore;
  * class.
  */
 public enum MsCapiStoreType {
-    PERSONAL("Windows-MY"),
-    ROOT("Windows-ROOT");
+    PERSONAL_CURRENTUSER("Windows-MY-CURRENTUSER", KeyStoreType.MS_CAPI_PERSONAL_CURRENTUSER),
+    PERSONAL_LOCALMACHINE("Windows-MY-LOCALMACHINE", KeyStoreType.MS_CAPI_PERSONAL_LOCALMACHINE),
+    ROOT_CURRENTUSER("Windows-ROOT-CURRENTUSER", KeyStoreType.MS_CAPI_ROOT_CURRENTUSER),
+    ROOT_LOCALMACHINE("Windows-ROOT-LOCALMACHINE", KeyStoreType.MS_CAPI_ROOT_LOCALMACHINE);
 
-    private String jce;
+    private final String jce;
+    private final KeyStoreType keyStoreType;
 
-    MsCapiStoreType(String jce) {
+    MsCapiStoreType(String jce, KeyStoreType keyStoreType) {
         this.jce = jce;
+        this.keyStoreType = keyStoreType;
     }
 
     /**
@@ -41,4 +45,14 @@ public enum MsCapiStoreType {
     public String jce() {
         return jce;
     }
+
+    /**
+     * Get KeyStoreType type.
+     *
+     * @return the key store type
+     */
+    public KeyStoreType keyStoreType() {
+        return keyStoreType;
+    }
+
 }
